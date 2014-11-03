@@ -1,6 +1,7 @@
 ### 1. Create an ability to trace current foreground app
 
-It would be best to allow Android itself to point which process is currently foreground and boost it's nice and ionice values, I have too weak machine to compile Android framework and too little java experience to try to mess with it, therefore I chose to write a kernel module with a little hack.
+It would be best to allow Android itself to point which process is currently foreground and boost it's nice and ionice values, but since my PC is too weak to compile Android framework and I have too little java experience to try to mess with it, therefore I chose to write a kernel module and a little hack.
+
 Andoid changes oom killer priorities based on the role the process has. Foreground application has oom_adj=0. Tracking those applications is possible by hooking up a notification chain to oom_adj entry handle, and keeping them in stack results in foreground app being usually at the bottom of it. For short periods some other apps are given oom_adj=0 as well, but those periods are short, and since it doesn't change foreground app's setting, stack method filters this jitter away.
 
 ### 2. Increase scheduler priority (and optionally io priority) of foreground app.
@@ -16,7 +17,7 @@ It's a simple solution that might give good results in situations where more tha
 ### 3. Create a foreground app aware governor.
 
 It will base it's decisions not only on total cpu usage but also how much of it comes from foreground app.
-Foreground app load will be served more promptly, while background load in a more conservative way.
+Foreground app load will be served more aggresively, while background load in a more conservative way.
 
 ### 4. Add support for input sensing to the governor
 
@@ -39,14 +40,18 @@ Every application is different. Some are light, and some are cpu intensive, some
 
 For even better user experience, those profiles could be shared via some webservice - when new app is installed, the Master would download a profile and use is as a base for fine tuning instead of starting with some generic set of values.
 
+Another benefit of auto tuning is that it'll probably do it better than most of us can and it'll save our time. As agent Smith said - _"Never send a human to do machine's job"_ ;)
+
+Of course some "policy" knob would be available for the user to turn, switching the settings between more and less aggresive options (time vs power tradeoff).
+
 ### 7. Improve governor algorithm
 
 Current algorithms are very simple (in terms of working principle). Some are simply proportional, other also rely on current cpu state, but mostly that's it. 
 
-However - with the ability to measure time-based load characteristics of every app it is possible to build dynamic models for each of them and calculate appropriate regulator settings. This would use many concepts and methods from [control theory](http://en.wikipedia.org/wiki/Control_theory) - if we treat the cpu as a processing machine, that crunches things delivered by a tape loader, it suddenly can be seen as a dynamic system, and there's a lot of knowledge on how to make those work optimally.
+However - with the ability to measure time-based load characteristics of every app it is possible to build dynamic models for each of them and calculate appropriate regulator settings. This would use many concepts and methods from [control theory](http://en.wikipedia.org/wiki/Control_theory) - if we treat the cpu as a processing machine that crunches "things" delivered by a tape loader (or many of them), it suddenly can be seen as a dynamic system, and there's a lot of knowledge on how to make those work optimally.
 
 The regulator would be something like discrete PID algorith, but that is to be decided later.
 
 ### 8. Implement a stochastic model (extreme:-)
 
-It'll probably be more of an exercise than a practical implementation, but still it's interesting. Yet presently I lack a lot of knowledge to do this...
+It'll probably be more of an exercise than a practical implementation, but still it's interesting. Yet now I lack a lot of knowledge to do this...
