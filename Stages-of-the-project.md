@@ -19,9 +19,30 @@ It will base it's decisions not only on total cpu usage but also how much of it 
 
 ### 4. Add support for input sensing to the governor
 
-Commonly known as touch boost, but it would include more input events including physical buttons (and hopefully headphones). It'll be based on code by @zwliew from [u8500_hotplug driver](https://github.com/TeamCanjica/Samsung_STE_Kernel/blob/3.0.101/arch/arm/mach-ux500/u8500_hotplug.c)
+Commonly known as touch boost, but it would include more input events including physical buttons (and hopefully headphones). It'll be based on code from [u8500_hotplug driver](https://github.com/TeamCanjica/Samsung_STE_Kernel/blob/3.0.101/arch/arm/mach-ux500/u8500_hotplug.c) by [@zwliew](https://github.com/zwliew).
 
 This will allow many cool things.
 
 1. Relaxed and yet more controlled timer rate. We won't need high timer rate all the time since the governor will be notified the moment frequency boost is needed. Then it can increase timer rate as well to react more quickly to load changes (since we'll be in the interactive part after user input). It'll keep the timer rate higher for few seconds after the load drops just in case something more happend, and then it can go into 'idle' rate.
 
+### 5. Implemet a monitor pipe.
+
+Either in the governor itself or in app tracking module. When open, the pipe would produce various performance related data that would allow assesment of governor (in)effectivness.
+
+### 6. Introduce auto tuning and application performance profiles
+
+Having taken some measurements on how each app performs, optimal settings can be calculated by external application (The Master) and fed back into governor as application profile. The governor would then switch profiles based on current fg application id (i.e. class name - com.goole.maps).
+
+Every application is different. Some are light, and some are cpu intensive, some are bursty and other give  constant load - either low or high (games). Therefore there are no "one size fits all" settings, at least if they are to fit optimally in terms of power consumption.
+
+For even better user experience, those profiles could be shared via some webservice - when new app is installed, the Master would download a profile and treat is as a base for fine tuning.
+
+### 7. Improve governor algorithm
+
+Current algorithms are very simple (in terms of working principle). Some are simply proportional, other also rely on current cpu state, but mostly that's it. 
+
+However - with the ability to measure time-based load characteristics of every app it is possible to build dynamic models for each of them and calculate appropriate regulator settings. This would use many concepts and methods from [control theory](http://en.wikipedia.org/wiki/Control_theory) - if we treat the cpu as a processing machine, that crunches things delivered by a tape loader, it suddenly can be seen as a dynamic system, and there's a lot of knowledge on how to make those work optimally.
+
+### 8. Implement a stochastic model (extreme:-)
+
+It'll probably be more of an exercise than a practical implementation, but still it's interesting. Yet presently I lack a lot of knowledge to do this...
