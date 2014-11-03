@@ -10,6 +10,12 @@ _Not all load is created equal_
 If **we define interactive load as one resulting directly (and immediately) from user input**, things will change.
 From this definition I derive some assumptions I base my entire project on. 
 
+## A word on ideology
+
+With this project I do a thing many will call a deadly sin - I mix what's happening in userspace into kernel. Some parts are avoidable, but simply more comfortable for me to implement this way (foreground app tracking, changing priorities), others are not (frequency decisions based on origin of the load to handle).
+
+I'm not very happy with it either, but so far see no better alternative. It can't be accepted as a generic solution, but if we treat Android device as a specialized device, I think such hacks are acceptable. Constructive critic is of course always welcome ;)
+
 Next: [[Assumptions]]
 
 [[Home]]
