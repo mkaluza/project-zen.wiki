@@ -55,3 +55,8 @@ The regulator would be something like discrete PID algorith, but that is to be d
 ### 8. Implement a stochastic model (extreme:-)
 
 It'll probably be more of an exercise than a practical implementation, but still it's interesting. Yet now I lack a lot of knowledge to do this...
+
+
+Next: TODO
+
+[[Home]]
