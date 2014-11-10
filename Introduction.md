@@ -12,7 +12,7 @@ From this definition I derive some assumptions I base my entire project on.
 
 ## Expectations
 
-Results of this experiment, if any, will be rather subtle. At best, I expect a change it distribution of time spent by cpu at each frequency with heavy shift towards lower freqs (similar to one observed with conservative governor), yet with high responsivness retained. Battery life improvements will vary heavily on what applications users have installed on their phones and their usage pattern - for now I don't have any reasonable metric for that. Some possible outcome is better responsivness on phones with many misbehaving applications installed, but it's not guaranteed.
+Results of this experiment, if any, will be rather subtle. At best, I expect a change it distribution of time spent by cpu at each frequency with heavy shift towards lower freqs (similar to one observed with conservative governor), yet with high responsivness retained. Battery life improvements will vary heavily on what applications users have installed on their phones and their usage pattern - for now I don't have any reasonable metric for that. Some possible outcome is better responsivness on phones with many misbehaving applications installed or in situations where many applications try to run at once in response to some event (wifi on, boot) and compete for cpu time, but it's not guaranteed.
 
 However - main aim of this project is to learn something about linux kernel, so when completed, it'll be a success regardless of it's results ;)
 
