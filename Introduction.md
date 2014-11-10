@@ -7,7 +7,7 @@ Interactive governor has little to do with checking for interactivity - it only 
 
 ## _Not all load is created equal_
 
-If **we define interactive load as one resulting directly (and immediately) from user input**, things will look different.
+If we define **interactive load as one resulting directly (and immediately) from user input**, things will look different.
 From this definition I derive some assumptions I base my entire project on. 
 
 ## Expectations
