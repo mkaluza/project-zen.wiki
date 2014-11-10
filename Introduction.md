@@ -10,7 +10,17 @@ Interactive governor has little to do with checking for interactivity - it only 
 If **we define interactive load as one resulting directly (and immediately) from user input**, things will look different.
 From this definition I derive some assumptions I base my entire project on. 
 
-## A word on ideology
+## Expectations
+
+Results of this experiment, if any, will be rather subtle. At best, I expect a change it distribution of time spent by cpu at each frequency with heavy shift towards lower freqs (similar to one observed with conservative governor), yet with high responsivness retained. Battery life improvements will vary heavily on what applications users have installed on their phones and their usage pattern - for now I don't have any reasonable metric for that. Some possible outcome is better responsivness on phones with many misbehaving applications installed, but it's not guaranteed.
+
+However - main aim of this project is to learn something about linux kernel, so when completed, it'll be a success regardless of it's results ;)
+
+## Some doubts
+
+I can't stop thinking that with those things being quite simple and obvious, somebody at (almighty) google should have thought about them before and if they were worth doing, he would have done them, but still a small chance exists... :)
+
+## A word on "ideology"
 
 With this project I do a thing many will call a deadly sin - I mix what's happening in userspace into kernel. Some parts are avoidable, but simply more comfortable for me to implement this way (foreground app tracking, changing priorities), others are not (frequency decisions based on origin of the incoming load).
 
@@ -20,7 +30,7 @@ Constructive critic is of course always welcome ;) pull requests are welcome eve
 
 ## A word about the name
 
-I'm not a buddist, but I was once reading about Zen and remembered that some part of it was about completely focusing on the task at hand for only as long as necessary, and letting everything else flow at it's own pace. And that more less sums up what I want to achieve. Besides I'm really bad with names, and nothing better came up. So the coupling is loose, but I like it anyway.
+I'm not a buddist, but I was once reading about Zen and remembered that some part of it was about completely focusing on the task at hand for only as long as necessary, and letting everything else flow at it's own pace. And that more less sums up what I want to achieve. Besides I'm really bad with names, and nothing better came up. So the coupling is loose, but I like it anyway :)
 
 Next: [[Assumptions]]
 
