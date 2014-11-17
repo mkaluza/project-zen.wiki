@@ -1,10 +1,10 @@
-### 1. Create an ability to trace current foreground app
+### Create an ability to trace current foreground app
 
 It would be best to allow Android itself to point which process is currently foreground and boost it's nice and ionice values, but since my PC is too weak to compile Android framework and I have too little java experience to try to mess with it, therefore I chose to write a kernel module and a little hack.
 
 Andoid changes oom killer priorities based on the role the process has. Foreground application has oom_adj=0. Tracking those applications is possible by hooking up a notification chain to oom_adj entry handle, and keeping them in stack results in foreground app being usually at the bottom of it. For short periods some other apps are given oom_adj=0 as well, but those periods are short, and since it doesn't change foreground app's setting, stack method filters this jitter away.
 
-### 2. Increase scheduler priority (and optionally io priority) of foreground app.
+### Increase scheduler priority (and optionally io priority) of foreground app.
 
 It's a simple solution that might give good results in situations where more than one application competes for cpu time. This way foreground app will be more able to use whatever cpu power is currently available. Although Android provides similar facility via a cgroup (with 95% cpu time share), there are a lot of threads in the foreground group - much more than just those of foreground app:
 
@@ -14,12 +14,16 @@ It's a simple solution that might give good results in situations where more tha
           363 apps/bg_non_interactive/tasks
           916 total
 
-### 3. Create a foreground app aware governor.
+### Implemet a monitor pipe in app tracking module
+
+When open, the pipe would produce various performance related data that would allow assesment of governor (in)effectivness in boosting cpu frequency.
+
+### Create a foreground app aware governor.
 
 It will base it's decisions not only on total cpu usage but also how much of it comes from foreground app.
 Foreground app load will be served more aggresively, while background load in a more conservative way.
 
-### 4. Add support for input sensing to the governor
+### Add support for input sensing to the governor
 
 Commonly known as touch boost, but it would include more input events including physical buttons (and hopefully headphones). It'll be based on code from [u8500_hotplug driver](https://github.com/TeamCanjica/Samsung_STE_Kernel/blob/3.0.101/arch/arm/mach-ux500/u8500_hotplug.c) by [@zwliew](https://github.com/zwliew).
 
@@ -28,11 +32,7 @@ This will allow few interesting things:
 1. Relaxed and yet more controlled timer rate. We won't need high timer rate all the time since the governor will be notified the moment frequency boost is needed. Then it can increase timer rate as well to react more quickly to load changes (since we'll be in the interactive part after user input). It'll keep the timer rate higher for few seconds after the load drops just in case something more happend, and then it can go into 'idle' rate.
 2. Refine 'interactive load' even further - now we can react to forground app generated load in a different way depending on when it happened in relation to last user input. And although this may turn out as useless, it'll still be an interesting experiment to conduct.
 
-### 5. Implemet a monitor pipe.
-
-Either in the governor itself or in app tracking module. When open, the pipe would produce various performance related data that would allow assesment of governor (in)effectivness.
-
-### 6. Introduce auto tuning and application performance profiles
+### Introduce governor auto tuning and application performance profiles
 
 Having taken some measurements on how each app performs, optimal settings can be calculated by external application (The Master) and fed back into governor as application profile. The governor would then switch profiles based on current fg application id (i.e. class name - com.goole.maps or uid/gid).
 
@@ -44,7 +44,7 @@ Another benefit of auto tuning is that it'll probably do it better than most of 
 
 Of course some "policy" knob would be available for the user to turn, switching the settings between more and less aggresive options (time vs power tradeoff).
 
-### 7. Improve governor algorithm
+### Improve governor algorithm
 
 Current algorithms are very simple (in terms of working principle). Some are simply proportional, other also rely on current cpu state, but mostly that's it. 
 
@@ -52,7 +52,7 @@ However - with the ability to measure time-based load characteristics of every a
 
 The regulator would be something like discrete PID algorith, but that is to be decided later.
 
-### 8. Implement a stochastic model (extreme:-)
+### Implement a stochastic model (extreme:-)
 
 It'll probably be more of an exercise than a practical implementation, but still it's interesting. Yet now I lack a lot of knowledge to do this...
 
