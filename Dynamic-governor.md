@@ -25,3 +25,13 @@ If frequency reaches lowest possible value, then following things happen:
 
 1. Timer rate is set to the value of standby_sampling_rate parameter and a standby counter starts to count ticks.
 2. If it reaches the value of standby_delay_factor, standby mode is activated. In this mode sampling_down_factor is not used anymore. Instead **standby_sampling_up_factor** is used. This means that this mode has a preference for lower frequencies, as it can lower the frequency every timer tick, but it will increase it only if load stays above up_threshold for **standby_sampling_up_factor** ticks in a row.
+
+### suspend (screen off) state
+
+This state is entered when the screen turns off and is similar to standby state, but uses **suspend_* ** set of parameters.
+It allows to limit maximum frequency to avoid entering inefficient power levels. The limit shouldn't be set too low - values of 50%-80% of maximum (non-overclocked) freqency are recommended. 
+When leaving suspend state, frequency is boosted to maximum and active state is entered.
+
+## Input boost
+
+Governor is input sensitive and so is able to boost frequency to **input_boost_freq** for at least **input_boost_ms** milliseconds. After that normal operation (in active state) is resumed - any frequency changes will happen starting from **input_boost_freq**, not previous, unboosted freq. Frequency can be increased any time and lowered only when **input_boost_ms** has passed from last input event.
