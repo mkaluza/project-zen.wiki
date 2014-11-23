@@ -3,15 +3,15 @@ Dynamic governor has been written specifically for Android system and is loosly 
 ### Terms used
 
 * **timer tick**, or just **tick** - internal governor's timer, not system timer.
-* **down_threshold** - internal, calculated variable used when making decision to lower the frequency that is calculated as follows: "below what load do we need to be, so that when we decrease freq one step lower, the load would be down_differential below up_threshold. down_threshold = (up_threshold-down_differential)*freq_lo/freq_cur. This value is different for each frequency and also depends on frequency one step lower. For 900/1000 MHz it'll be (90-10)*900/1000=72, but for 100/200 it'll be (90-10)*100/200=40! Calculating it this way avoids unnecessary switching frequencies down and up (at lower frequencies - or staying too long at higher frequencies) like when down_threshold is a constant value.
+* **down_threshold** - internal, calculated variable used when making decision to lower the frequency that is calculated as follows: "below what load do we need to be, so that when we decrease freq one step lower, the load would be down_differential below up_threshold. down_threshold = (up_threshold-down_differential)*freq_lo/freq_cur. This value is different for each frequency and also depends on frequency one step lower. For 900/1000 MHz it'll be (90-10)*900/1000=72, but for 100/200 it'll be (90-10)*100/200=40! Calculating it this way avoids unnecessary down and up frequency switching (at lower frequencies - or staying too long at higher frequencies) that occures when down_threshold is a constant value.
 
 ## Modes of operation and variable timer rate
 
-At every timer tick cpu load is checked and if it qualifies for either frequency increase or decrease, either appropriate counter (up or down) is incremented or action is taken immediately (depending on modes preference). If the counter is used, only when it reaches the value of one of *factor parameters, the action is actually taken. However, if at any timer tick the load won't qualify for the same criterion any more, the counter is reset and everything starts over.
+At every timer tick cpu load is checked and if it qualifies for either frequency increase or decrease, either appropriate counter (up or down) is incremented or action is taken immediately (depending on mode's preference). If the counter is used, the action is actually taken only when it reaches the value of appropriate *factor parameter. However, if at any timer tick the load won't qualify for the same criterion any more, the counter is reset and everything starts over.
 
 **Example**
 
-Assume we are in active mode, sampling_down_factor is 3, and calculated down threshold is 70. This means cpu load must be lower than 70% 3 times in a row to lower the frequency. If at tick the load rises above 70% then counter is set to 0 and again load has to stay below 80% for 3 ticks to lower the freq. However if at any tick cpu load goes above up_threshold, frequency will be increased immediately. Standby and suspend modes work in a n opposite way (use counter to increase, but decrease immediately).
+Assume we are in active mode, sampling_down_factor is 3, and calculated down threshold is 70. This means cpu load must be lower than 70% 3 times in a row to lower the frequency. If at tick the load rises above 70% then counter is set to 0 and again load has to stay below 80% for 3 ticks to lower the freq. However if at any tick cpu load goes above up_threshold, frequency will be increased immediately. Standby and suspend modes work in an opposite way (use counter to increase, but decrease immediately).
 
 Dynamic governor runs in one of three states depending on what user is currently doing:
 
