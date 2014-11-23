@@ -1,3 +1,5 @@
+**Important** - before reading on I suggest reading at least [[Introduction]] and [[Assumptions]], because few concepts that this governor is based on are explained there.
+
 Dynamic governor has been written specifically for Android system and is loosly based on conservative governor in that it changes frequencies one step at a time, but here similarities end. Most appropriate name for it would be "interactive", but it is already taken... It is aware of user input and if screen is on or off (early suspend).
 
 ### Terms used
