@@ -4,7 +4,7 @@ It's the most important assumption. This has at least two implications - we only
 
 Consider a common situation of clicking something on a web page. User want's the browser to take action immediately (especially if it means executing some javascript) and a delay of 50-100ms will be felt as a lag, because we consider this action interactive. But if this click causes a page load, cpu load will decrease as the page downloads only to rise when it's renderd, but it's not interactive in the sense of definition above. Download can last many seconds and user doesn't expect it to happen instantly nor can he notice a difference of even 100ms in duration.
 
-In this case we want to scale frequency as high as necessary to serve the load as fast as possible - out time (and patience) is more precious than battery life. The governor should increase the frequency immediately in a way similar to interactive or ondemand governor depending on policy chosen - normal (intermediate freq boost) or aggresive (max freq) and continue from there.
+In the interactive case we want to scale frequency as high as necessary to serve the load as fast as possible - our time (and patience) is more precious than battery life. The governor should increase the frequency immediately in a way similar to interactive or ondemand governor depending on policy chosen - normal (intermediate freq boost) or aggresive (max freq) and continue from there.
 
 ### **2. Non-interactive load is handled differently based on whether the phone is about to sleep or not**.
 
