@@ -18,19 +18,26 @@ It's a simple solution that might give good results in situations where more tha
 
 When open, the pipe would produce various performance related data that would allow assesment of governor (in)effectivness in boosting cpu frequency.
 
-### Create a foreground app aware governor.
+### Create variable timer rate and screen off aware governor.
 
-It will base it's decisions not only on total cpu usage but also how much of it comes from foreground app.
-Foreground app load will be served more aggresively, while background load in a more conservative way.
+It'll be able to use different set of parameters when in suspend and also limit maximum frequency.
+
+DONE: [[Dynamic governor]]
 
 ### Add support for input sensing to the governor
 
 Commonly known as touch boost, but it would include more input events including physical buttons (and hopefully headphones). It'll be based on code from [u8500_hotplug driver](https://github.com/TeamCanjica/Samsung_STE_Kernel/blob/3.0.101/arch/arm/mach-ux500/u8500_hotplug.c) by [@zwliew](https://github.com/zwliew).
 
-This will allow few interesting things:
+It'll allow for relaxed and yet more controlled timer rate. We won't need high timer rate all the time since the governor will be notified the moment frequency boost is needed. Then it can increase timer rate as well to react more quickly to load changes (since we'll be in the interactive part after user input). It'll keep the timer rate higher for a short time after the load drops just in case something more happend, and then it can go into 'idle' rate.
 
-1. Relaxed and yet more controlled timer rate. We won't need high timer rate all the time since the governor will be notified the moment frequency boost is needed. Then it can increase timer rate as well to react more quickly to load changes (since we'll be in the interactive part after user input). It'll keep the timer rate higher for few seconds after the load drops just in case something more happend, and then it can go into 'idle' rate.
-2. Refine 'interactive load' even further - now we can react to forground app generated load in a different way depending on when it happened in relation to last user input. And although this may turn out as useless, it'll still be an interesting experiment to conduct.
+DONE: [[Dynamic governor]]
+
+### Create a foreground app aware governor.
+
+It will base it's decisions not only on total cpu usage but also how much of it comes from foreground app.
+Foreground app load will be served more aggresively, while background load in a more conservative way.
+
+This will also allow to refine 'interactive load' even further - now we can react to forground app generated load in a different way depending on when it happened in relation to last user input. And although this may turn out as useless, it'll still be an interesting experiment to conduct.
 
 ### Introduce governor auto tuning and application performance profiles
 
