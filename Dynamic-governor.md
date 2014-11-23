@@ -62,3 +62,5 @@ Other settings that influence power/performance balance regardles of current mod
 * higher **down_differential** is less power saving as it results in lower down_threshold values,
 * setting **ignore_nice_load** to 1 (default) is more power saving - if the process is marked as nice (not performance critical), there's no need to consume more power to run it faster.
 * **TODO:** io_is_busy
+
+Next: [[Foreground governor]]
