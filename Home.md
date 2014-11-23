@@ -16,3 +16,5 @@ Contents:
 * [[Introduction]]
 * [[Assumptions]]
 * [[Stages of the project]]
+
+* [[Dynamic governor]]
