@@ -7,8 +7,8 @@ Settings:
 
 ... TODO
 
-Cpu usage (Y) distribution for each frequency (X) in milliseconds(Z):
-![](http://s7.postimg.org/qll0pnt23/cpu_usage_conservative_nosuspend_distribution.png)
+Cpu usage (Y) distribution for each frequency (X) in milliseconds(Z) ([link](http://postimg.org/image/cie9g4tjf/full/)):
+![](http://s25.postimg.org/fp8szrdzj/cpu_usage_conservative_nosuspend_distribution.png)
 
-and cumulative cpu usage distribution ([explanation here](http://en.wikipedia.org/wiki/Cumulative_distribution_function)) in microseconds
+and cumulative cpu usage distribution ([explanation here](http://en.wikipedia.org/wiki/Cumulative_distribution_function)) in microseconds ([link](http://postimg.org/image/pwrcc607f/full/))
 ![](http://s25.postimg.org/aba0s7o9b/cpu_usage_conservative_nosuspend_cumulative.png)
