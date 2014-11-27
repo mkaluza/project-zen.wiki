@@ -13,7 +13,7 @@ At every timer tick cpu load is checked and if it qualifies for either frequency
 
 **Example**
 
-Assume we are in active mode, sampling_down_factor is 3, and calculated down threshold is 70. This means cpu load must be lower than 70% 3 times in a row to lower the frequency. If at tick the load rises above 70% then counter is set to 0 and again load has to stay below 80% for 3 ticks to lower the freq. However if at any tick cpu load goes above up_threshold, frequency will be increased immediately. Standby and suspend modes work in an opposite way (use counter to increase, but decrease immediately).
+Assume we are in active mode, sampling_down_factor is 3, and calculated down threshold is 70. This means cpu load must be lower than 70% 3 times in a row to lower the frequency. If at tick the load rises above 70% then counter is set to 0 and again load has to stay below 70% for 3 ticks to lower the freq. However if at any tick cpu load goes above up_threshold, frequency will be increased immediately. Standby and suspend modes work in an opposite way (use counter to increase, but decrease immediately).
 
 Dynamic governor runs in one of three states depending on what user is currently doing:
 
