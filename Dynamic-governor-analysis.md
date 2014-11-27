@@ -1,4 +1,4 @@
-**Note:** this is a very preliminary version to showcase things this can do so fat- I intend to add more detailed charts, more detailed analysis and any improvements I made using those results.
+**Note:** this is a very preliminary version to showcase things this can do so far - I intend to add more detailed charts, more detailed analysis and any improvements I made using those results.
 
 Below are sets of three charts
 
