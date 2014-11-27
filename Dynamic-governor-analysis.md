@@ -1,3 +1,5 @@
+**Note:** this is a very preliminary version to showcase things this can do so fat- I intend to add more detailed charts, more detailed analysis and any improvements I made using those results.
+
 Below are sets of three charts
 
 1. time_in_freq* charts show proportions of time cpu spent at each frequency and how it was distributed between foreground app, other apps and how much was idle. This chart type shows how much time governor chose to spend at each freqency.
