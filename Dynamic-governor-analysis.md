@@ -1,7 +1,7 @@
 Below are sets of three charts
 
 1. time_in_freq* charts show proportions of time cpu spent at each frequency and how it was distributed between foreground app, other apps and how much was idle. This chart type shows how much time governor chose to spend at each freqency.
-2. load_in_freq* show the same proportions as time_in_freq, but using actual work cpu did (time*freq) - this chart type better than previos shows how much power was used at each frequency. It's not perfect yet as it doesn't take cpu voltage into account, which can have signifficant influence on power consumption at higher freqs (on my phone each cpu clock tick uses almost twice as much power at 1000MHz as at 100MHz).
+2. load_in_freq* show the same proportions as time_in_freq, but using actual work cpu did (time*freq) - this chart type better than previous shows how much power was used at each frequency. It's not perfect yet as it doesn't take cpu voltage into account, which can have signifficant influence on power consumption at higher freqs (on my phone each cpu clock tick uses almost twice as much power at 1000MHz as at 100MHz).
 3. time_in_freq*_norm charts show distribution between app, background and idle time at each freq regardles of how much time cpu spent there. Those charts are better for measuring governor efficiency at making decisions to lower the frequency.
 
 More things coming...
