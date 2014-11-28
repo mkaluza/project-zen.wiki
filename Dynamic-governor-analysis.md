@@ -80,6 +80,11 @@ Here are correlated charts:
 
 ![][background active cpu usage]
 
+From active mode charts it is visible that active mode is too permissive - it should be disabled more aggresively. Another thing visible on the second of charts is input boost at 400MHz - it's clear that it's delay is too long, as cpu spends there more time than we would expect looking at other values.
+
+Another thing visible on normalised chart is that when foreground app is inactive (2nd chart), time spent at each frequency below 1000 is not very efectively used - only 60% average load. On the other hand, when foreground app is active (1st chart), spu is used quite efficiently - around 80% - yet there is some headroom left which helps avoid lags.
+
+Conclusion here is that active/standby decision algorithm should be improved.
 
 *Standby mode, foreground app active*
 
