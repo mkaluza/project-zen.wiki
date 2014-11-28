@@ -52,67 +52,27 @@ The good news is that during this 1/3 of active time  more than 50% of active-ti
 
 During standby time the foreground app is active for 27% of time, but at that time 38% of power is consumed. As % of power used is lesser than % of load processed we can assume, that more of this work is happening at lower frequencies, while in active state the frequencies are generally higher.
 
-Here are the charts (all of them done independently for active/standby and fg/bg):
+Here are the charts (all of them done independently for active/standby and fg/bg), which confirm this:
 
+*Active mode*
 
-Screen on
+![][active cpu usage]
+
+*Standby mode*
+
+![][standby cpu usage]
+
+*Foreground app active*
+
+![][foreground cpu usage]
+
+*Foreground app inactive*
+
+![][background cpu usage]
 
 [screen on cpu]: http://s25.postimg.org/rpitdmihb/nosuspend_multi.jpg "Screen on cpu usage"
-
-With foreground app using cpu
-
-![](http://s25.postimg.org/3s5qsf95b/foreground_multi.jpg)
-
-Governor active state
-
-![](http://s25.postimg.org/dlmy58b9r/active_multi.jpg)
-
-Governor standby state
-
-![](http://s25.postimg.org/687k69r7z/standby_multi.jpg)
-
-With foreground app idle or not found
-
-![](http://s25.postimg.org/v076di8en/background_multi.jpg)
-
-Screen off
-
 [screen off cpu]: http://s25.postimg.org/qbr6ibj7z/suspend_multi.jpg "Screen off cpu usage"
-
-### Large charts
-
-Screen on
-
-![](http://s25.postimg.org/6d6o8pklr/time_in_freq_and_efficiency_nosuspend.jpg)
-![](http://s25.postimg.org/kxnr3jfkf/load_in_freq_and_efficiency_nosuspend.jpg)
-![](http://s25.postimg.org/4ms8kysgf/time_in_freq_and_efficiency_nosuspend_norm.jpg)
-
-Screen off
-
-![](http://s25.postimg.org/qoiiv0cy7/time_in_freq_and_efficiency_suspend.jpg)
-![](http://s25.postimg.org/c56sfuufj/load_in_freq_and_efficiency_suspend.jpg)
-![](http://s25.postimg.org/hja6159jj/time_in_freq_and_efficiency_suspend_norm.jpg)
-
-With foreground app using cpu
-
-![](http://s25.postimg.org/x8gpnm1lb/time_in_freq_and_efficiency_foreground.jpg)
-![](http://s25.postimg.org/7fc9die1b/load_in_freq_and_efficiency_foreground.jpg)
-![](http://s25.postimg.org/ufni3l18v/time_in_freq_and_efficiency_foreground_norm.jpg)
-
-With foreground app idle or not found
-
-![](http://s25.postimg.org/hkfigtlzj/time_in_freq_and_efficiency_background.jpg)
-![](http://s25.postimg.org/ho4qjc233/load_in_freq_and_efficiency_background.jpg)
-![](http://s25.postimg.org/gjf9rp4zz/time_in_freq_and_efficiency_background_norm.jpg)
-
-Governor active state
-
-![](http://s25.postimg.org/a36b1lwgf/time_in_freq_and_efficiency_active.jpg)
-![](http://s25.postimg.org/s9olvc8en/load_in_freq_and_efficiency_active.jpg)
-![](http://s25.postimg.org/fdb9swgpb/time_in_freq_and_efficiency_active_norm.jpg)
-
-Governor standby state
-
-![](http://s25.postimg.org/6fv59adn3/time_in_freq_and_efficiency_standby.jpg)
-![](http://s25.postimg.org/62z5pd5zj/load_in_freq_and_efficiency_standby.jpg)
-![](http://s25.postimg.org/8a7zr10nj/time_in_freq_and_efficiency_standby_norm.jpg)
+[foreground cpu usage]: http://s25.postimg.org/3s5qsf95b/foreground_multi.jpg "Cpu usage distribution with foreground app active"
+[active cpu usage]: http://s25.postimg.org/dlmy58b9r/active_multi.jpg "Cpu usage in governor active mode"
+[standby cpu usage]: http://s25.postimg.org/687k69r7z/standby_multi.jpg "Cpu usage in governor standby mode"
+[background cpu usage]: http://s25.postimg.org/v076di8en/background_multi.jpg "Cpu usage when foreground is inactive or undetermined"
