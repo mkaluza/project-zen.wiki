@@ -100,6 +100,8 @@ Conclusion here is that active/standby decision algorithm should be improved.
 * reduce standby_delay_factor parameter to enter standby mode faster
 * reduce input_boost_ms
 
+One change in algorithm can be introduced - now dynamic governor can't change frequency more than one step at a time. This means that even if load is very low, it'll have to go through every step when reducing frequency instead of setting lowest possible immediately. That causes cpu to stay at higher frequencies longer than necessary and reduces efficiency. Instead, if the load drops below down_threshold, frequency reduction code can calculate lowest possible frequency that can handle this load and go there immediately. It will be implemented after parameters for current algorithm are well tuned (for sake of experiment, not that it matters ;)
+
 Other things that can be done to improve governor's efficiency:
 
 * detect when foreground app is not using cpu and enter standby mode regardless of cpu load
