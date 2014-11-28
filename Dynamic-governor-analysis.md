@@ -13,7 +13,8 @@ More things coming...
 ## Screen on vs screen off
 
 ``` sql
-select suspend, sum(count) as count, sum(time) as time, sum(load) as load, sum(energy) as energy 
+select suspend, sum(count) as count, sum(time) as time,
+    sum(load) as load, sum(energy) as energy 
     from states_distribution group by suspend;
 ```
 
@@ -93,6 +94,14 @@ Conclusion here is that active/standby decision algorithm should be improved.
 *Standby mode, foreground app inactive*
 
 ![][background Standby cpu usage]
+
+## Conclusons
+
+* reduce standby_delay_factor parameter to enter standby mode faster
+* reduce input_boost_ms
+* increase foreground app's scheduler so it can recieve more cpu time when competing with background apps
+
+Next: [[Dynamic governor analysis, take 2]]
 
 [screen on cpu]: http://s25.postimg.org/rpitdmihb/nosuspend_multi.jpg "Screen on cpu usage"
 [screen off cpu]: http://s25.postimg.org/qbr6ibj7z/suspend_multi.jpg "Screen off cpu usage"
