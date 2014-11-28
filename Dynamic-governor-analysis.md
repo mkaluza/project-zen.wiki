@@ -70,9 +70,33 @@ Here are the charts (all of them done independently for active/standby and fg/bg
 
 ![][background cpu usage]
 
+Here are correlated charts:
+
+*Active mode, foreground app active*
+
+![][foreground active cpu usage]
+
+*Active mode, foreground app inactive*
+
+![][background active cpu usage]
+
+
+*Standby mode, foreground app active*
+
+![][foreground standby cpu usage]
+
+*Standby mode, foreground app inactive*
+
+![][background Standby cpu usage]
+
 [screen on cpu]: http://s25.postimg.org/rpitdmihb/nosuspend_multi.jpg "Screen on cpu usage"
 [screen off cpu]: http://s25.postimg.org/qbr6ibj7z/suspend_multi.jpg "Screen off cpu usage"
 [foreground cpu usage]: http://s25.postimg.org/3s5qsf95b/foreground_multi.jpg "Cpu usage distribution with foreground app active"
 [active cpu usage]: http://s25.postimg.org/dlmy58b9r/active_multi.jpg "Cpu usage in governor active mode"
 [standby cpu usage]: http://s25.postimg.org/687k69r7z/standby_multi.jpg "Cpu usage in governor standby mode"
 [background cpu usage]: http://s25.postimg.org/v076di8en/background_multi.jpg "Cpu usage when foreground is inactive or undetermined"
+
+[background active cpu usage]: http://s25.postimg.org/xrv1huwb3/background_active_multi.jpg
+[background standby cpu usage]: http://s25.postimg.org/e61z7x4i7/background_standby_multi.jpg
+[foreground active cpu usage]: http://s25.postimg.org/8kk5hlt73/foreground_active_multi.jpg
+[foreground standby cpu usage]: http://s25.postimg.org/bq4r7tbtb/foreground_standby_multi.jpg 
