@@ -10,27 +10,27 @@ More things coming...
 
 Screen on
 
-![](http://s25.postimg.org/kh2lalgcv/nosuspend_multi.jpg)
-
-Screen off
-
-![](http://s25.postimg.org/it819orv3/suspend_multi.jpg)
+![](http://s25.postimg.org/rpitdmihb/nosuspend_multi.jpg)
 
 With foreground app using cpu
 
-![](http://s25.postimg.org/d2d9i7uhb/foreground_multi.jpg)
-
-With foreground app idle or not found
-
-![](http://s25.postimg.org/rvrx2z28f/background_multi.jpg)
+![](http://s25.postimg.org/3s5qsf95b/foreground_multi.jpg)
 
 Governor active state
 
-![](http://s25.postimg.org/hx6yghssv/active_multi.jpg)
+![](http://s25.postimg.org/dlmy58b9r/active_multi.jpg)
 
 Governor standby state
 
-![](http://s25.postimg.org/ce4ez9vrj/standby_multi.jpg)
+![](http://s25.postimg.org/687k69r7z/standby_multi.jpg)
+
+With foreground app idle or not found
+
+![](http://s25.postimg.org/v076di8en/background_multi.jpg)
+
+Screen off
+
+![](http://s25.postimg.org/qbr6ibj7z/suspend_multi.jpg)
 
 ### Large charts
 
