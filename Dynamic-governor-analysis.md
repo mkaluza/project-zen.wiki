@@ -8,9 +8,42 @@ Below are sets of three charts
 
 More things coming...
 
+# Some high level statistics
+
+## Screen on vs screen off
+
+``` sql
+select suspend, sum(count) as count, sum(time) as time, sum(load) as load, sum(energy) as energy 
+    from states_distribution group by suspend;
+```
+
+suspend|count|time|load|energy
+---|---|---|---|---
+0|24.0|7.0|30.1|36.5
+1|76.1|93.0|69.8|63.5
+
+I must admit I'm a bit surprised by those results. As it turns out, almost 70% of all work done by the cpu is with the screen off. This opens an entirely new field for optimizations - find out what and why is running when user is not using the phone (My usage pattern is that I use the phone rarely).
+
+Power used is a little less than that due to the fact, that most of this work is done at lowest frequency thanks to dynamic governor. However with some other governor (like interactive) this would not be the case and so power consumption would be much higher.
+
+Here's screen off load distribution:
+
+![][screen off cpu]
+
+``` sql
+select * from states_distribution_nosuspend;
+```
+
+active_mode|foreground_mode|count|time|load|energy
+---|---|---|---|---|---
+0|0|23.3|48.2|27.0|24.8
+0|1|10.9|19.6|16.1|15.4
+1|0|38.1|20.6|27.5|27.9
+1|1|27.6|11.6|29.5|32.0
+
 Screen on
 
-![](http://s25.postimg.org/rpitdmihb/nosuspend_multi.jpg)
+[screen on cpu]: http://s25.postimg.org/rpitdmihb/nosuspend_multi.jpg "Screen on cpu usage"
 
 With foreground app using cpu
 
@@ -30,7 +63,7 @@ With foreground app idle or not found
 
 Screen off
 
-![](http://s25.postimg.org/qbr6ibj7z/suspend_multi.jpg)
+[screen off cpu]: http://s25.postimg.org/qbr6ibj7z/suspend_multi.jpg "Screen off cpu usage"
 
 ### Large charts
 
