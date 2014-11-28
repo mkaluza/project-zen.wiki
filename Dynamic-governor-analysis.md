@@ -83,7 +83,7 @@ Here are correlated charts:
 
 From active mode charts it is visible that active mode is too permissive - it should be disabled more aggresively. Another thing visible on the second of charts is input boost at 400MHz - it's clear that it's delay is too long, as cpu spends there more time than we would expect looking at other values.
 
-Another thing visible on normalised chart is that when foreground app is inactive (2nd chart), time spent at each frequency below 1000 is not very efectively used - only 60% average load. On the other hand, when foreground app is active (1st chart), spu is used quite efficiently - around 80% - yet there is some headroom left which helps avoid lags.
+Another thing visible on normalised chart is that when foreground app is inactive (2nd chart), time spent at each frequency below 1000 is not very efectively used - only 60% average load. On the other hand, when foreground app is active (1st chart), cpu is used quite efficiently - around 80% - yet there is some headroom left which helps avoid lags.
 
 Conclusion here is that active/standby decision algorithm should be improved.
 
@@ -99,7 +99,13 @@ Conclusion here is that active/standby decision algorithm should be improved.
 
 * reduce standby_delay_factor parameter to enter standby mode faster
 * reduce input_boost_ms
+
+Other things that can be done to improve governor's efficiency:
+
+* detect when foreground app is not using cpu and enter standby mode regardless of cpu load
 * increase foreground app's scheduler so it can recieve more cpu time when competing with background apps
+
+but to implement those ideas, another governor will have to be created - [[Foreground governor]]
 
 Next: [[Dynamic governor analysis, take 2]]
 
