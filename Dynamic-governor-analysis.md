@@ -50,7 +50,11 @@ active_mode|foreground_mode|count|time|load|energy
 From those numbers we can already say a few things about what's happening. 60% of power is used when governor is in active mode - that is immediately after user input. However active mode detection isn't very efficient, as foreground app is actively using cpu only 1/3 of the time governor considers as active.
 The good news is that during this 1/3 of active time  more than 50% of active-time power is consumed, which means that only when the fg app is active the frequencies are on average higher.
 
-During standby time the foreground app is also active for around 1/3 of time
+During standby time the foreground app is active for 27% of time, but at that time 38% of power is consumed. As % of power used is lesser than % of load processed we can assume, that more of this work is happening at lower frequencies, while in active state the frequencies are generally higher.
+
+Here are the charts (all of them done independently for active/standby and fg/bg):
+
+
 Screen on
 
 [screen on cpu]: http://s25.postimg.org/rpitdmihb/nosuspend_multi.jpg "Screen on cpu usage"
