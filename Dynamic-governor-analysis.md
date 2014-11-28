@@ -22,13 +22,19 @@ suspend|count|time|load|energy
 0|24.0|7.0|30.1|36.5
 1|76.1|93.0|69.8|63.5
 
-I must admit I'm a bit surprised by those results. As it turns out, almost 70% of all work done by the cpu is with the screen off. This opens an entirely new field for optimizations - find out what and why is running when user is not using the phone (My usage pattern is that I use the phone rarely).
+I must admit I'm a bit surprised by those results. As it turns out, almost 70% of all work done by the cpu is with the screen off. This opens an entirely new field for optimizations - find out what and why is running when user is not using the phone (My usage pattern is that I use the phone rarely). Apart from that we can't do much more, as it's already happening at lowest frequency most of the time (and so with least power penalty).
 
 Power used is a little less than that due to the fact, that most of this work is done at lowest frequency thanks to dynamic governor. However with some other governor (like interactive) this would not be the case and so power consumption would be much higher.
 
 Here's screen off load distribution:
 
 ![][screen off cpu]
+
+## Screen on cpu usage
+
+![][screen on cpu]
+
+Let's take a closer look at what's happening when the screen is on:
 
 ``` sql
 select * from states_distribution_nosuspend;
