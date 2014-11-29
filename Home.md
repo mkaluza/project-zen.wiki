@@ -17,5 +17,8 @@ Contents:
 * [[Assumptions]]
 * [[Stages of the project]]
 * [[Dynamic governor]]
-* [[Why is hotplugging usually a bad idea]]
 * [[One parameter to rule them all]]
+
+Misc texts more or less related to the project
+* [[Why is hotplugging usually a bad idea]]
+* [[The price of speed]]
