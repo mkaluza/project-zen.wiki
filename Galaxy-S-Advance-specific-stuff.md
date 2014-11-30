@@ -4,4 +4,4 @@ deepest_state | avg latency [ms]
 ---|---
 3 | 60-120
 4 | 90-150
-5 | ~ 150
+5 | > 150
