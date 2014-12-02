@@ -1,7 +1,7 @@
 only random notes for now
 
-flight mode on
-Vbbx=0x11
+flight mode on, screen completely idle, Vbbx=0x11
+
 * 1000MHz @ 1.2875V (APE_MAX_OPP)
   * idle
     * ddr/ape opp 50/50 -> 123mA
@@ -13,7 +13,7 @@ Vbbx=0x11
     * ddr/ape opp 100/100 -> 272mA
 * 900MHz @ 1.2250V (APE_100_OPP)
   * idle
-    * ddr/ape opp 50/50 -> 114mA
+    * ddr/ape opp 50/50 -> 115mA
   * load
     * ddr/ape opp 50/50 -> 212mA
 * 800MHz @ 1.1150V (APE_100_OPP)
