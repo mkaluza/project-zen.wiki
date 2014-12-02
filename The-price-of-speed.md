@@ -1,4 +1,4 @@
-random notes right now
+only random notes for now
 
 flight mode on
 * 1000MHz @ 1.2875V
@@ -13,6 +13,15 @@ flight mode on
 * 400MHz @ 0.9375V
   * idle
     * ddr/ape opp 50/50 -> 90mA
-* 100MHz @ 0.9125V
+  * load
+    * ddr/ape opp 50/50 -> 128mA
+* 200MHz @ 0.9125V (ARM_EXT_OPP)
+  * idle
+    * ddr/ape opp 50/50 -> 87mA
+  * load
+    * ddr/ape opp 50/50 -> 107mA
+* 100MHz @ 0.9125V (ARM_EXT_OPP)
   * idle
     * ddr/ape opp 50/50 -> 85mA
+  * load
+    * ddr/ape opp 50/50 -> 95mA
