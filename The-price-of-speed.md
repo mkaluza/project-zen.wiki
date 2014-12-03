@@ -2,6 +2,7 @@ only random notes for now
 
 flight mode on, screen completely idle, Vbbx=0x11
 deepest sleep state - 5 (it considerably increases wakeup delay compared to 3)
+Load generated with [Stability test](https://play.google.com/store/apps/details?id=com.into.stability)
 
 * 1000MHz @ 1.2875V (APE_MAX_OPP)
   * idle
