@@ -24,18 +24,21 @@ Active state is triggered by user input (recieved from input kernel subsystem) v
 The mode has a preference for higher frequencies due to **sampling_down_factor** parameter being used when selecting lower frequency. Frequency increase can happen every timer tick, frequency decrease however
 will only happend if load stays below down_threshold for **sampling_down_factor** ticks in a row.
 
-Recommended value for **sampling_down_factor** is 2 (default) or 1 to save some power. Percieved system performace is similar for both values, however benchmark results tend to be 10-15% lower when set to 1, so the decision is up to the user. With value set to 2, benchmark results are nearly identical (within 2%) to performance governor.
+Also **io_is_busy** is valid only for active mode. It functions as follows:
 
-So far I don't see any reasons to set it to anything higher than 2.
+* setting it to 0 or 1 makes it behave as a flag - either io wait time is considered busy or not
+* setting it to value between 2 and 99 makes it behave as an upper limit to how much of io load is to be considered busy. When used in this mode, it provides a kind of bonus cpu boost due to i/o.
+    For example, if cpu load is 75% user and 20% i/o and io_is_busy=15, then resulting load seen by the governor will be 75+min(20,15)=90
+    This option should be treated as a performance mode option, not powersave option.
 
 ### standby (non-interactive) state
 
 If in active state frequency reaches minimal value, then following things happen:
 
 1. Timer rate is set to the value of **standby_sampling_rate** parameter and a standby counter starts to count ticks.
-2. If it reaches the value of **standby_delay_factor**, standby mode is activated. In this mode **sampling_down_factor** is not used anymore. Instead **standby_sampling_up_factor** is used. This means that this mode has a preference for lower frequencies, as it can lower the frequency every timer tick, but it will increase it only if load stays above up_threshold for **standby_sampling_up_factor** ticks in a row.
+2. If it reaches the value of **standby_delay_factor**, standby mode is activated. In this mode **sampling_down_factor** is not used anymore. Instead **standby_sampling_up_factor** is used. This means that this mode has a preference for lower frequencies, as it can lower the frequency every timer tick, but it will increase it only if load stays above **up_threshold** for **standby_sampling_up_factor** ticks in a row.
 
-If frequency rises above minimal before **standby_delay_factor** ticks have passed, the counter is reset, but timer rate is not restored.
+If frequency rises above minimal before **standby_delay_factor** ticks have passed, the counter is reset, but timer rate is not restored (TODO it's probably too complicated).
 
 Once standby mode is activated, governor won't go to active state unless user input is detected.
 
@@ -53,8 +56,8 @@ Governor is input-aware and so once input is detected it can set frequency to **
 
 Each states' frequency preference (high freq for active and low freq for standby/suspend) is enforced more or less aggressively depending on settings as follows:
 
-* lower timer rate is more aggresive, as there is less averaging and a shorter period of time below or above respective threshold (up or down) can reset the delay counter.
 * higher sampling_*_factor is more aggresive, as the load has to stay withing the limit for more timer ticks to trigger frequency increase/decrease, otherwise the delay counter is reset
+* lower timer rate is more aggresive, as there is less averaging and a shorter period of time below or above respective threshold (up or down) can reset the delay counter. Moreover, the frequency in direction not protected by sampling*factor will be changed faster.
 
 Therefore more aggressive settings for active mode will result in more performance/less power saving, and more aggressive settings for standby/suspend mode will result in less performance/more power saving.
 
@@ -63,6 +66,6 @@ Other settings that influence power/performance balance regardles of current mod
 * higher **up_threshold** is more power saving. However setting it too high (above 90-95) is not recommended (**TODO**),
 * higher **down_differential** is less power saving as it results in lower down_threshold values,
 * setting **ignore_nice_load** to 1 (default) is more power saving - if the process is marked as nice (not performance critical), there's no need to consume more power to run it faster.
-* **TODO:** io_is_busy
+* **io_is_busy** - see _active mode_ section for the description how it works. any setting except 0 is less power saving and can sometimes provide more performance
 
 Next: [[Foreground governor]]
