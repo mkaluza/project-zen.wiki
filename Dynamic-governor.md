@@ -27,8 +27,9 @@ will only happend if load stays below down_threshold for **sampling_down_factor*
 Also **io_is_busy** is valid only for active mode. It functions as follows:
 
 * setting it to 0 or 1 makes it behave as a flag - either io wait time is considered busy or not
-* setting it to value between 2 and 99 makes it behave as an upper limit to how much of io load is to be considered busy. When used in this mode, it provides a kind of bonus cpu boost due to i/o.
-    For example, if cpu load is 75% user and 20% i/o and io_is_busy=15, then resulting load seen by the governor will be 75+min(20,15)=90
+* setting it to value between 2 and 99 makes it behave as an upper limit to how much of io load is to be considered busy.
+When used in this mode, it provides a kind of bonus cpu boost due to i/o.  
+    For example, if cpu load is 75% user and 20% i/o and io_is_busy=15, then resulting load seen by the governor will be 75+min(20,15)=90.  
     This option should be treated as a performance mode option, not powersave option.
 
 ### standby (non-interactive) state
