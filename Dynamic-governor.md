@@ -66,11 +66,12 @@ Other settings that influence power/performance balance regardles of current mod
 
 * higher **up_threshold** is more power saving - recommended values are 85-97,
 * higher **down_differential** is less power saving as it results in lower down_threshold values - recommended 5-15,
-* setting **ignore_nice_load** to 1 (ignore only in standby) is more power saving - if the process is marked as nice (not performance critical), there's no need to consume more power to run it faster. Setting **ignore_nice_load** to 2 (ignore always) is even more power saving, but can sometimes hurt interactivity. See [this commit](https://github.com/mkaluza/project-zen/commit/9b682fcb38f0f154072b86f3a71e1be9dbe36c2a) for more details,
+* setting **ignore_nice_load** to 1 (ignore only in standby) is more power saving - if the process is marked as nice (not performance critical), there's no need to consume more power to run it faster. Setting **ignore_nice_load** to 2 (ignore always) is even more power saving, but can sometimes hurt interactivity. In suspend nice load is always ignored. See [this commit](https://github.com/mkaluza/project-zen/commit/9b682fcb38f0f154072b86f3a71e1be9dbe36c2a) for more details,
 * **io_is_busy** - see _active mode_ section for the description how it works. any setting except 0 is less power saving and can sometimes provide more performance
 * **sampling_down_factor_relax** TODO
 
 TODO
-Turbo boost mode
+
+* Turbo boost mode
 
 Next: [[Foreground governor]]
