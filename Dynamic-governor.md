@@ -5,6 +5,7 @@ Dynamic governor has been written specifically for Android system and is loosly 
 ### Terms used
 
 * **timer tick**, or just **tick** - internal governor's timer, not system timer.
+* **workload** - amount of work cpu has to do (think - number of cpu clock cycles needed to do the work). workload = freq*load*time
 * **down_threshold** - internal, calculated variable used when making decision to lower the frequency that is calculated as follows: "below what load do we need to be, so that when we decrease freq one step lower, the load would be down_differential below up_threshold. down_threshold = (up_threshold-down_differential)*freq_lo/freq_cur. This value is different for each frequency and also depends on frequency one step lower. For 900/1000 MHz it'll be (90-10)*900/1000=72, but for 100/200 it'll be (90-10)*100/200=40! Calculating it this way avoids unnecessary down and up frequency switching (at lower frequencies - or staying too long at higher frequencies) that occures when down_threshold is a constant value.
 
 ## Modes of operation and variable timer rate
@@ -69,6 +70,31 @@ Other settings that influence power/performance balance regardles of current mod
 * setting **ignore_nice_load** to 1 (ignore only in standby) is more power saving - if the process is marked as nice (not performance critical), there's no need to consume more power to run it faster. Setting **ignore_nice_load** to 2 (ignore always) is even more power saving, but can sometimes hurt interactivity. In suspend nice load is always ignored. See [this commit](https://github.com/mkaluza/project-zen/commit/9b682fcb38f0f154072b86f3a71e1be9dbe36c2a) for more details,
 * **io_is_busy** - see _active mode_ section for the description how it works. any setting except 0 is less power saving and can sometimes provide more performance
 * **sampling_down_factor_relax** TODO
+
+# Profiles
+
+Here are example sets of parameters that corespond to power profiles. These are specific to 
+Parameter name/profile name| Powersave | Balanced | Performance
+---|---|---|---
+input_boost_freq | 300000 | 400000 | 400000
+input_boost_ms | 50 | 100 | 150
+**All modes** | | |
+up_threshold | 95 | 95 | 90
+down_differential | 5 | 5 | 10
+ignore_nice_load | 2 | 1 | 0
+io_is_busy | 0 | 15 | 1
+**Active mode** | | | 
+sampling_rate | 20000 | 20000 | 20000
+sampling_down_factor | 1 | 2 | 3
+sampling_down_factor_relax | 0 | 3 | 0
+standby_delay_factor | 1 | 1 | 3
+**Standby mode** | 20000 | 20000 | 20000
+standby_sampling_rate | | |
+standby_sampling_up_factor | 5 | 4 | 3
+**Suspend mode** | | | 
+suspend_max_freq | 600000 | 800000 | 800000
+suspend_sampling_rate | 20000 | 20000 | 20000
+suspend_sampling_up_factor | | |
 
 TODO
 
