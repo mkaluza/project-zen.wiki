@@ -85,17 +85,17 @@ down_differential | 5 | 5 | 10
 ignore_nice_load | 2 | 1 | 0
 io_is_busy | 0 | 15 | 1
 **Active mode** | | | 
-sampling_rate | 20000 | 20000 | 20000
+sampling_rate | 30000 | 20000 | 20000
 sampling_down_factor | 1 | 2 | 3
 sampling_down_factor_relax | 0 | 3 | 0
 standby_delay_factor | 1 | 1 | 3
-**Standby mode** | 20000 | 20000 | 20000
-standby_sampling_rate | | |
+**Standby mode** | | |
+standby_sampling_rate | 30000 | 30000 | 20000
 standby_sampling_up_factor | 5 | 4 | 3
 **Suspend mode** | | | 
+suspend_sampling_rate | 30000 | 30000 | 30000
+suspend_sampling_up_factor | 7 | 6 | 5
 suspend_max_freq | 600000 | 800000 | 800000
-suspend_sampling_rate | 20000 | 20000 | 20000
-suspend_sampling_up_factor | | |
 
 TODO
 
