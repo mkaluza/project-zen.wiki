@@ -73,7 +73,8 @@ Other settings that influence power/performance balance regardles of current mod
 
 # Profiles
 
-Here are example sets of parameters that corespond to power profiles. These are specific to 
+Here are example sets of parameters that corespond to power profiles. These are specific to [this Galaxy S Advance kernel](https://github.com/mkaluza/Samsung_STE_Kernel) (the important thing is frequency range (100-1250) and spacing (100MHz below 1000MHz and 50MHz above), but should give you a hint how to set it for your phone.
+
 Parameter name/profile name| Powersave | Balanced | Performance
 ---|---|---|---
 input_boost_freq | 300000 | 400000 | 400000
