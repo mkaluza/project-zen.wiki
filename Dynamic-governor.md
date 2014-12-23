@@ -1,9 +1,3 @@
-
-| suspend_max_freq | power_optimal_freq | max_non_oc_freq | oc_freq_limit_us | soft limit | hard limit |
-|:----------------:|:------------------:|:---------------:|:----------------:|:----------:|:----------:|
-| &#x2718;         | &#x2718;           | &#x2718;        | &#x2718;         | &#x2796;   | &#x2796;   |
-| &#x2718;         | &#x2718;           | &#x2718;        | &#x2718;         | power_optimal_freq | power_optimal_freq   |
-
 ## Frequency limit calculation based on settings
 
 |   |                    |   |   |   |   |   |   |   | ? |   |   |   |   |   |   |   |   |
