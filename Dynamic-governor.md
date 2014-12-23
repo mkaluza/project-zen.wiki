@@ -1,3 +1,47 @@
+
+| suspend_max_freq | power_optimal_freq | max_non_oc_freq | oc_freq_limit_us | soft limit | hard limit |
+|:----------------:|:------------------:|:---------------:|:----------------:|:----------:|:----------:|
+| &#x2718;         | &#x2718;           | &#x2718;        | &#x2718;         | &#x2796;   | &#x2796;   |
+| &#x2718;         | &#x2718;           | &#x2718;        | &#x2718;         | power_optimal_freq | power_optimal_freq   |
+
+## Frequency limit calculation based on settings
+
+|   |                    |   |   |   |   |   |   |   | ? |   |   |   |   |   |   |   |   |
+|---|--------------------|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| 1 | suspend_max_freq   |   | + |   |   |   | + | + | + |   |  |  |  |  |  |  |  |  |  |
+| 2 | power_optimal_freq |   |   | + |   |   | + |   |   | + |  |  |  |  |  |  |  |  |  |
+| 3 | max_non_oc_freq    |   |   |   | + | + |   | + | + | + |  |  |  |  |  |  |  |  |  |
+|   | oc_freq_limit_us   |   |   |   |   | + |   |   | + |   |  |  |  |  |  |  |  |  |  |
+|   | **standby limit**  | - | - | 2 | 3 | 3 | 2 | 3 | 3 | ? |
+| |**suspend soft limit**| - | - | - | - | - | 1 | 1 | 1 | 2 |  |  |  |  |  |  |  |  |  |
+| |**suspendhard limit** | - | 1 | 2 | 3 | 3 | 2 | 3 | 1 | 2 |  |  |  |  |  |  |  |  |  |
+
+# Profiles
+
+Here are example sets of parameters that corespond to power profiles. These are specific to [this Galaxy S Advance kernel](https://github.com/mkaluza/Samsung_STE_Kernel) (the important thing is frequency range (100-1250) and spacing (100MHz below 1000MHz and 50MHz above), but should give you a hint how to set it for your phone.
+
+Parameter name/profile name| Powersave | Balanced | Performance
+---|---|---|---
+input_boost_freq | 300000 | 400000 | 400000
+input_boost_ms | 50 | 100 | 150
+**All modes** | | |
+up_threshold | 95 | 95 | 90
+down_differential | 5 | 5 | 10
+ignore_nice_load | 2 | 1 | 0
+io_is_busy | 0 | 15 | 1
+**Active mode** | | | 
+sampling_rate | 30000 | 20000 | 20000
+sampling_down_factor | 1 | 2 | 3
+sampling_down_factor_relax | 0 | 3 | 0
+standby_delay_factor | 1 | 1 | 3
+**Standby mode** | | |
+standby_sampling_rate | 30000 | 30000 | 20000
+standby_sampling_up_factor | 5 | 4 | 3
+**Suspend mode** | | | 
+suspend_sampling_rate | 30000 | 30000 | 30000
+suspend_sampling_up_factor | 7 | 6 | 5
+suspend_max_freq | 600000 | 800000 | 800000
+
 **Important** - before reading on I suggest reading at least [[Introduction]] and [[Assumptions]], because few concepts that this governor is based on are explained there.
 
 Dynamic governor has been written specifically for Android system and is loosly based on conservative governor in that it changes frequencies one step at a time, but here similarities end. Most appropriate name for it would be "interactive", but it is already taken... It is aware of user input and if screen is on or off (early suspend).
@@ -71,34 +115,5 @@ Other settings that influence power/performance balance regardles of current mod
 * **io_is_busy** - see _active mode_ section for the description how it works. any setting except 0 is less power saving and can sometimes provide more performance
 * **sampling_down_factor_relax** TODO
 
-# Profiles
-
-Here are example sets of parameters that corespond to power profiles. These are specific to [this Galaxy S Advance kernel](https://github.com/mkaluza/Samsung_STE_Kernel) (the important thing is frequency range (100-1250) and spacing (100MHz below 1000MHz and 50MHz above), but should give you a hint how to set it for your phone.
-
-Parameter name/profile name| Powersave | Balanced | Performance
----|---|---|---
-input_boost_freq | 300000 | 400000 | 400000
-input_boost_ms | 50 | 100 | 150
-**All modes** | | |
-up_threshold | 95 | 95 | 90
-down_differential | 5 | 5 | 10
-ignore_nice_load | 2 | 1 | 0
-io_is_busy | 0 | 15 | 1
-**Active mode** | | | 
-sampling_rate | 30000 | 20000 | 20000
-sampling_down_factor | 1 | 2 | 3
-sampling_down_factor_relax | 0 | 3 | 0
-standby_delay_factor | 1 | 1 | 3
-**Standby mode** | | |
-standby_sampling_rate | 30000 | 30000 | 20000
-standby_sampling_up_factor | 5 | 4 | 3
-**Suspend mode** | | | 
-suspend_sampling_rate | 30000 | 30000 | 30000
-suspend_sampling_up_factor | 7 | 6 | 5
-suspend_max_freq | 600000 | 800000 | 800000
-
-TODO
-
-* Turbo boost mode
 
 Next: [[Foreground governor]]
