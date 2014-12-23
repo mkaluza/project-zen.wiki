@@ -1,32 +1,25 @@
-## Frequency limit calculation based on settings
-
-|   |                    |   |   |   |   |   |   |   | ? |   |   |   |   |   |   |   |   |
-|---|--------------------|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| 1 | suspend_max_freq   |   | + |   |   |   | + | + | + |   |  |  |  |  |  |  |  |  |  |
-| 2 | power_optimal_freq |   |   | + |   |   | + |   |   | + |  |  |  |  |  |  |  |  |  |
-| 3 | max_non_oc_freq    |   |   |   | + | + |   | + | + | + |  |  |  |  |  |  |  |  |  |
-|   | oc_freq_limit_us   |   |   |   |   | + |   |   | + |   |  |  |  |  |  |  |  |  |  |
-|   | **standby limit**  | - | - | 2 | 3 | 3 | 2 | 3 | 3 | ? |
-| |**suspend soft limit**| - | - | - | - | - | 1 | 1 | 1 | 2 |  |  |  |  |  |  |  |  |  |
-| |**suspendhard limit** | - | 1 | 2 | 3 | 3 | 2 | 3 | 1 | 2 |  |  |  |  |  |  |  |  |  |
-
 # Profiles
 
-Here are example sets of parameters that corespond to power profiles. These are specific to [this Galaxy S Advance kernel](https://github.com/mkaluza/Samsung_STE_Kernel) (the important thing is frequency range (100-1250) and spacing (100MHz below 1000MHz and 50MHz above), but should give you a hint how to set it for your phone.
+Here are example sets of parameters that corespond to power profiles. These are specific to [this Galaxy S Advance kernel](https://github.com/mkaluza/Samsung_STE_Kernel), but the important thing here is frequency range and spacing: 100-1000/100 normal and 1000-1250/50 overclocked, nevertheless they should give you a hint on how to set it for your phone.
 
+### Profiles without overclocking
 Parameter name/profile name| Powersave | Balanced | Performance
 ---|---|---|---
 input_boost_freq | 300000 | 400000 | 400000
-input_boost_ms | 50 | 100 | 150
+input_boost_ms | 100 | 100 | 150
+power_optimal_freq | 700000 | 800000 | 0
+high_freq_sampling_up_factor | 2 | 2 | X
 **All modes** | | |
 up_threshold | 95 | 95 | 90
 down_differential | 5 | 5 | 10
-ignore_nice_load | 2 | 1 | 0
-io_is_busy | 0 | 15 | 1
+ignore_nice_load | 1 | 1 | 0
+io_is_busy | 10 | 15 | 1
 **Active mode** | | | 
 sampling_rate | 30000 | 20000 | 20000
 sampling_down_factor | 1 | 2 | 3
-sampling_down_factor_relax | 0 | 3 | 0
+sampling_down_factor_relax_khz | X | 500000 | 0
+max_non_oc_freq | 900 | 1000 | 0
+oc_freq_limit_ms | 2000 | 0 | X
 standby_delay_factor | 1 | 1 | 3
 **Standby mode** | | |
 standby_sampling_rate | 30000 | 30000 | 20000
@@ -35,6 +28,21 @@ standby_sampling_up_factor | 5 | 4 | 3
 suspend_sampling_rate | 30000 | 30000 | 30000
 suspend_sampling_up_factor | 7 | 6 | 5
 suspend_max_freq | 600000 | 800000 | 800000
+
+## Frequency limits calculation based on settings
+
+Since the method of choosing limits is quite complicated, here's a table showing what happens when depending on which settings are set
+
+|   |                    |   |   |   |   |   |   |   | ? |   |   |   |   |
+|---|--------------------|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| 1 | suspend_max_freq   |   | + |   |   |   | + | + | + |   |   | + | + |
+| 2 | power_optimal_freq |   |   | + |   |   | + |   |   | + | + | + | + |
+| 3 | max_non_oc_freq    |   |   |   | + | + |   | + | + | + | + | + | + |
+|   | oc_freq_limit_ms   |   |   |   |   | + |   |   | + |   | + |   | + |
+|   | **standby limit**  | - | - | 2 | 3 | 3 | 2 | 3 | 3 | ? | 2 | 3 | 2 |
+| |**suspend soft limit**| - | - | - | - | - | 1 | 1 | - | 2 | - | 1 | 1 |
+| |**suspendhard limit** | - | 1 | 2 | 3 | 3 | 2 | 3 | 1 | 2 | 2 | 2 | 2 |
+
 
 **Important** - before reading on I suggest reading at least [[Introduction]] and [[Assumptions]], because few concepts that this governor is based on are explained there.
 
