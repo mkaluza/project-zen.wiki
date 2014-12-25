@@ -18,9 +18,9 @@ io_is_busy | 10 | 15 | 1
 sampling_rate | 30000 | 20000 | 20000
 sampling_down_factor | 1 | 2 | 3
 sampling_down_factor_relax_khz | X | 500000 | 0
+standby_delay_factor | 1 | 1 | 3
 max_non_oc_freq | 900 | 1000 | 0
 oc_freq_limit_ms | 2000 | 0 | X
-standby_delay_factor | 1 | 1 | 3
 **Standby mode** | | |
 standby_sampling_rate | 30000 | 30000 | 20000
 standby_sampling_up_factor | 5 | 4 | 3
@@ -29,6 +29,12 @@ suspend_sampling_rate | 30000 | 30000 | 30000
 suspend_sampling_up_factor | 7 | 6 | 5
 suspend_max_freq | 600000 | 800000 | 800000
 
+# Parameters explained
+
+<dl>
+	<dt>input_boost_freq, input_boost_ms</dt>
+	<dd>minimal frequency that will be forced after detecting some user input and time in milliseconds that this frequency will be forced</dd>
+</dl>
 ## Frequency limits calculation based on settings
 
 Since the method of choosing limits is quite complicated, here's a table showing what happens when depending on which settings are set
