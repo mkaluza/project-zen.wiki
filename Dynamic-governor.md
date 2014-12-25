@@ -19,6 +19,7 @@ sampling_rate | 30000 | 20000 | 20000
 sampling_down_factor | 1 | 2 | 3
 sampling_down_factor_relax_khz | X | 500000 | 0
 standby_delay_factor | 1 | 1 | 3
+standby_threshold_freq | 200000 | 100000 | 100000
 max_non_oc_freq | 900 | 1000 | 0
 oc_freq_limit_ms | 2000 | 0 | X
 **Standby mode** | | |
@@ -37,7 +38,9 @@ suspend_max_freq | 600000 | 800000 | 800000
 
 	<dt>power_optimal_freq</dt>
 	<dd>Frequency above which power usage increase is signifficantly bigger than speed increase. A good hint might be the frequency OEM call powersaving mode (if they have such a thing).
-Use when enforcing frequency limits (see: [frequency limits](#Frequency-limits-calculation-based-on-settings))</dd>
+Use when enforcing frequency limits.  
+<br>See also: <a href="#frequency-limits-calculation-based-on-settings">frequency limits</a>
+</dd>
 
 	<dt>high_freq_sampling_up_factor<dt>
 	<dd>Sampling up factor value that is used when going abouve power_optimal_freq</dd>
@@ -46,11 +49,34 @@ Use when enforcing frequency limits (see: [frequency limits](#Frequency-limits-c
 	<dd>A percentage of cpu usage above which the governor starts to consider going to a higher frequency</dd>
 
 	<dt>max_non_oc_freq<dt>
+	<dd>Maximum frequency that you want to consider as normal, long time operating frequency. This is usually the maximum frequency from before overclock.
+<br>See also: <a href="#frequency-limits-calculation-based-on-settings">frequency limits</a>
+</dd>
+
+	<dt>oc_freq_limit_ms</dt>
+	<dd>A limit for how long cpu will be allowed to stay above **max_non_oc_freq**.
+Actually this is a workload limit, not time limit.
+Based on this parameter value workload limit is calulated as `workload_limit = (max_freq - max_non_oc_freq) * number_of_cores * oc_freq_limit_ms`.
+This means that if cpu is not 100% for all cores or at maximum freq, it can stay there longer than **oc_freq_limit_ms**.
+The `workload_limit` remaining is reset at every user input.
+
+The other thing is that this value actually sets two limits. Once the workload_limit value is 'used', **max_non_oc_freq** becomes soft limit. After another workload_limit amount of workload is used, **max_non_oc_freq** becomes a hard limit and cpu frequency is reduced regardless of cpu load.
+
+The purpose of those two parameters is to enable the use of OC'ed frequencies while preventing excesive power usage. Settiing **oc_freq_limit_ms** to something around 1000ms will make the phone behave as if it was overclocked for most operations (it'll make it 'snappier'), but will prevent some long running cpu intensive tasks from using too much battery. Of course it can be disabled by setting it to 0 and there will be no time limit on using oc freqs as long as the governor is in active mode.
 </dl>
 
 ## Frequency limits calculation based on settings
 
-Denepnding on if and how **power_optimal_freq**, **max_non_oc_freq**, **oc_freq_limit_ms** and **suspend_max_freq** parameters are set, certain limits are enforced on maximum frequency depending on mode of operation.  
+Denepnding on if and how **power_optimal_freq**, **max_non_oc_freq**, **oc_freq_limit_ms** and **suspend_max_freq** parameters are set, certain limits are enforced on maximum frequency depending on mode of operation.
+
+### Soft vs hard limit
+
+Here by soft limit I mean a limit that when set, won't allow the frequency to increase above it but it won't immediately reduce it even if it's greater - it'll just stay there until it's reduced by normal governor algorithms. 
+
+Hard limit means that when it's set and the frequency is higher than the limit, it'll be immediately reduced to obey the limit.
+
+### Limits table
+
 Since the method of choosing limits is quite complicated, here's a table showing what happens when depending on which settings are set
 
 |   |                    |   |   |   |   |   |   |   | ? |   |   |   |   |
