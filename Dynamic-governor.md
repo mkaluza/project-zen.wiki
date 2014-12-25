@@ -33,10 +33,24 @@ suspend_max_freq | 600000 | 800000 | 800000
 
 <dl>
 	<dt>input_boost_freq, input_boost_ms</dt>
-	<dd>minimal frequency that will be forced after detecting some user input and time in milliseconds that this frequency will be forced</dd>
+	<dd>Minimal frequency that will be forced after detecting some user input and time in milliseconds that this frequency will be forced</dd>
+
+	<dt>power_optimal_freq</dt>
+	<dd>Frequency above which power usage increase is signifficantly bigger than speed increase. A good hint might be the frequency OEM call powersaving mode (if they have such a thing).
+Use when enforcing frequency limits (see: [frequency limits](#Frequency-limits-calculation-based-on-settings))</dd>
+
+	<dt>high_freq_sampling_up_factor<dt>
+	<dd>Sampling up factor value that is used when going abouve power_optimal_freq</dd>
+
+	<dt>up_threshold</dt>
+	<dd>A percentage of cpu usage above which the governor starts to consider going to a higher frequency</dd>
+
+	<dt>max_non_oc_freq<dt>
 </dl>
+
 ## Frequency limits calculation based on settings
 
+Denepnding on if and how **power_optimal_freq**, **max_non_oc_freq**, **oc_freq_limit_ms** and **suspend_max_freq** parameters are set, certain limits are enforced on maximum frequency depending on mode of operation.  
 Since the method of choosing limits is quite complicated, here's a table showing what happens when depending on which settings are set
 
 |   |                    |   |   |   |   |   |   |   | ? |   |   |   |   |
