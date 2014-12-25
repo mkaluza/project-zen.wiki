@@ -56,11 +56,13 @@ Use when enforcing frequency limits.
 	<dt>oc_freq_limit_ms</dt>
 	<dd>A limit for how long cpu will be allowed to stay above <b>max_non_oc_freq</b>. 
 Actually this is a workload limit, not time limit. 
-Based on this parameter value workload limit is calulated as <code>workload_limit = (max_freq - max_non_oc_freq) * number_of_cores * oc_freq_limit_ms</code>.<br>
+Based on this parameter value workload limit is calulated as <pre>workload_limit = (max_freq - max_non_oc_freq) * number_of_cores * oc_freq_limit_ms</pre>
+<p>
 This means that if cpu is not 100% for all cores or at maximum freq, it can stay there longer than <b>oc_freq_limit_ms</b>. 
 The <code>workload_limit</code> remaining is reset at every user input.
-<p>
-The other thing is that this value actually sets two limits. Once the workload_limit value is 'used', <b>max_non_oc_freq</b> becomes soft limit. After another workload_limit amount of workload is used, <b>max_non_oc_freq</b> becomes a hard limit and cpu frequency is reduced regardless of cpu load.
+</p><p>
+The other thing is that this value actually sets two limits. Once the workload_limit value is 'used', <b>max_non_oc_freq</b> becomes <a href="#soft-vs-hard-limit">soft limit</a>.
+After another workload_limit amount of workload is used, <b>max_non_oc_freq</b> becomes a <a href="#soft-vs-hard-limit">hard limit</a> and cpu frequency is reduced regardless of cpu load.
 </p><p>
 The purpose of those two parameters is to enable the use of OC'ed frequencies while preventing excesive power usage. Settiing <b>oc_freq_limit_ms</b> to something around 1000ms will make the phone behave as if it was overclocked for most operations (it'll make it 'snappier'), but will prevent some long running cpu intensive tasks from using too much battery. Of course it can be disabled by setting it to 0 and there will be no time limit on using oc freqs as long as the governor is in active mode.
 </p>
