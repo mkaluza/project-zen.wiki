@@ -47,7 +47,12 @@ Use when enforcing frequency limits.
 
 	<dt>up_threshold</dt>
 	<dd>A percentage of cpu usage above which the governor starts to consider going to a higher frequency</dd>
-
+	<dt>down_differential</dt>
+	<dd>Value used when calculating **down_threshold** for reducing frequency. It says how much below up_threshold cpu load should be after a frequency decrease.
+<pre>down_threshold = (up_threshold-down_differential)*freq_lo/freq_cur.</pre>
+<p>
+This value is different for each frequency and also depends on frequency one step lower. For 900/1000 MHz it'll be (90-10)*900/1000=72, but for 100/200 it'll be (90-10)*100/200=40! Calculating it this way avoids unnecessary down and up frequency switching (at lower frequencies - or staying too long at higher frequencies) that occures when down_threshold is a constant value.
+	</p></dd>
 	<dt>max_non_oc_freq<dt>
 	<dd>Maximum frequency that you want to consider as normal, long time operating frequency. This is usually the maximum frequency from before overclock.
 <br>See also: <a href="#frequency-limits-calculation-based-on-settings">frequency limits</a>
@@ -81,7 +86,7 @@ Hard limit means that when it's set and the frequency is higher than the limit, 
 
 ### Limits table
 
-Since the method of choosing limits is quite complicated, here's a table showing what happens when depending on which settings are set
+Since the method of choosing limits is quite complicated, here's a table showing what happens when depending on which settings are set. But the principle behind it is simple - let 'normal' frequency from 'higher' mode be a soft limit of 'lower' mode, and a soft limit from 'higher' mode be a hard limit in 'lower' mode.
 
 |   |                    |   |   |   |   |   |   |   | ? |   |   |   |   |
 |---|--------------------|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
