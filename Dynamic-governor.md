@@ -90,9 +90,15 @@ Here by soft limit I mean a limit that when set, won't allow the frequency to in
 
 Hard limit means that when it's set and the frequency is higher than the limit, it'll be immediately reduced to obey the limit.
 
+### Limits calculation
+
+While the algorithm may seem a bit complicated, the principle behind it is simple - let 'normal' frequency from 'higher' mode be a soft limit of 'lower' mode, and a soft limit from 'higher' mode be a hard limit in 'lower' mode.
+Hopefuly parameter names and their descriptions are meaningful enough (they say what you get by setting it, not how it works).
+
 ### Limits table
 
-Since the method of choosing limits is quite complicated, here's a table showing what happens when depending on which settings are set. But the principle behind it is simple - let 'normal' frequency from 'higher' mode be a soft limit of 'lower' mode, and a soft limit from 'higher' mode be a hard limit in 'lower' mode.
+Since the method of choosing limits is quite complicated, here's a table showing what happens when depending on which settings are set.
+The complexity is a result of taking into account every possible (reasonable) combination of parameters. It's more of a technical doc than a user guide - you should not need to read this in order to use the gov
 
 |   |                    |   |   |   |   |   |   |   | ? |   |   |   |   |
 |---|--------------------|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
