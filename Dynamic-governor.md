@@ -72,6 +72,12 @@ After another workload_limit amount of workload is used, <b>max_non_oc_freq</b> 
 The purpose of those two parameters is to enable the use of OC'ed frequencies while preventing excesive power usage. Settiing <b>oc_freq_boost_ms</b> to something around 1000ms will make the phone behave as if it was overclocked for most operations (it'll make it 'snappier'), but will prevent some long running cpu intensive tasks from using too much battery. Of course it can be disabled by setting it to 0 and there will be no time limit on using oc freqs as long as the governor is in active mode.
 </p>
 </dd>
+	<dt>standby_delay_factor</dt>
+	<dd>number of timer ticks that governor will wait after reaching low enough frequency before entering standby mode.
+	<dt>standby_threshold_freq</dt>
+	<dd>frequency above current policy->min down from which a standby counter starts countdown. If 0, standby counter will cunt only when current frequency is at it's minimal value.
+	Setting it to a non zero value (i.e. 100000 will mean that standby mode may be actived already at policy->min+100000 and below) may improve battery life (gov will switch to standby mode earlier) at little to no performance penalty.
+	</dd>
 </dl>
 
 ## Frequency limits calculation based on settings
