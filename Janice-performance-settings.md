@@ -24,9 +24,9 @@ high_freq_sampling_up_factor: 2
 
 sampling_rate: 20000
 up_threshold: 95
+down_differential: 5
 sampling_down_factor: 2
 sampling_down_factor_relax_khz: 300000
-down_differential: 5
 
 ignore_nice_load: 1
 io_is_busy: 20
