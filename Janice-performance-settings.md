@@ -2,29 +2,43 @@
 
 ## CPUfreq
 
+### Frequency range
+
+As minimum frequency I use 200 because undervolting showed that freqs 100-300 all uv to equal voltage, so there's no point in using 100 and min setting of 200 improves responsivness and wakeup time.
+
+Between 200 and 300 there is a change in ARM OPP, so probably it influences power draw a bit, so I left minimum at 200
+
+Maximum freq for me is 1100, but I'm experimenting with 1200 now. It doesn't use too much power because of [turbo boost feature](Dynamic-governor#max_non_oc_freq) of dynamic gov - it only stays there 
 ### Dynamic governor:
 
 ```yaml
-down_differential: 5
-high_freq_sampling_up_factor: 2
-ignore_nice_load: 1
 input_boost_freq: 400000
 input_boost_ms: 100
+
+power_optimal_freq: 800000
+high_freq_sampling_up_factor: 2
+
+sampling_rate: 20000
+up_threshold: 95
+sampling_down_factor: 2
+sampling_down_factor_relax_khz: 300000
+down_differential: 5
+
+ignore_nice_load: 1
 io_is_busy: 20
+
 max_non_oc_freq: 1000000
 oc_freq_boost_ms: 1500
-power_optimal_freq: 800000
-sampling_down_factor: 2
-sampling_down_factor_relax_khz: 500000
-sampling_rate: 20000
+
 standby_delay_factor: 1
+standby_threshold_freq: 100000
+
 standby_sampling_rate: 30000
 standby_sampling_up_factor: 5
-standby_threshold_freq: 100000
+
 suspend_max_freq: 600000
 suspend_sampling_rate: 50000
 suspend_sampling_up_factor: 5
-up_threshold: 95
 ```
 
 ## LiveOPP
@@ -33,9 +47,26 @@ up_threshold: 95
 
 ### Vbbx
 
+## OPP
+
+Since screen driver forces APE and DDR OPP to 50, we don't have to worry that setting either one to 25 will damage performance - it won't. And when screen is off, I don't care anyway.
+
 ### APE OPP
 
+I don't use APE100 in liveopp at all - I's responsible mostly for mali performance, and it has control logic of it's own and a touchbooster, and this way I save 10-15mA
+
+OPP | freq [MHz]
+----|----
+25  | ...-300
+50  | 400-...
+
 ### DDR OPP
+
+OPP | freq [MHz]
+----|----
+25  | ...-400
+50  | 500-700
+100 | 800-...
 
 ## GPU
 
@@ -43,17 +74,20 @@ up_threshold: 95
 
 We operate at half the normal frequency, change threshold to more aggressive
 
-    mali_utilization_high_to_low: 32
-    mali_utilization_low_to_high: 128
+```yaml
+mali_utilization_high_to_low: 32
+mali_utilization_low_to_high: 128
+```
 
 This can be done quite often as utilization measurement is very lightweight
 
-
-    mali_utilization_sampling_rate: 300
+```yaml
+mali_utilization_sampling_rate: 300
+```
 
 Other settings are default
 
-```
+```yaml
 mali_debug_level: 0
 mali_l2_max_reads: 28
 mali_mem: mali_oskmem_allocorder: 8
@@ -63,6 +97,7 @@ pre_allocated_memory_size_max: 16777216
 
 ###  Mali boost
 
+```yaml
 mali_boost_delay: 2000
 
 mali_boost_low:
@@ -76,6 +111,7 @@ UPthreshold: 220
 DVFS idx: 9
 frequency: 480000 kHz
 Vape: 1225000 uV
+```
 
 Remember that thresholds must satisfy (with some margin if possible) the following condition in order to avoid oscilations
 
@@ -101,7 +137,9 @@ mali_dvfs_config:
   15 | 600000 | 600000 | 0x0104017d | 1325000 | 0x31
 
 
+```yaml
 mali_gpu_vape_50_opp: 1000000 uV - 0x18
+```
 
 ### Touchboost
 
