@@ -8,8 +8,11 @@ As minimum frequency I use 200 because undervolting showed that freqs 100-300 al
 
 Between 200 and 300 there is a change in ARM OPP, so probably it influences power draw a bit, so I left minimum at 200
 
-Maximum freq for me is 1100, but I'm experimenting with 1200 now. It doesn't use too much power because of [turbo boost feature](Dynamic-governor#max_non_oc_freq) of dynamic gov - it only stays there 
+Maximum freq for me is 1100, but I'm experimenting with 1200 now. It doesn't use too much power because of [turbo boost feature](Dynamic-governor#max_non_oc_freq) of dynamic gov - it only stays there for about oc_freq_boost_ms.
+
 ### Dynamic governor:
+
+Read [Dynamic governor manual](Dynamic-governor) if you don't understand some parameters. I know it's not complete yet - I'm working on it... Dynamic gov is very flexible, so it's not aneeasy thing to describe it.
 
 ```yaml
 input_boost_freq: 400000
@@ -46,6 +49,8 @@ Atually the best way to save power on higher frequencies is to avoid them when p
 
 ### Varm && Vbbx
 Undervolting is a complicated subject and beyond scope of this document. My advice is to start with default voltages calculated by liveopp and go down from there. Because of how LiveOPP algorithm currently works there's no point to change Vbbx values for frequencies <= 1000 - you won't get more UV, and you'll only waste power. Fell free to experiment above 1000MHz however ;)
+
+I don't give my voltages here on purpose - they are different for every phone and if you don't know how to oc/uv then go and learn - there's lots of stuff on oc out there. Simple copy/paste will most probably result in an unstable phone... Start with Cocafe's thread, and then use google.
 
 ## OPP
 
