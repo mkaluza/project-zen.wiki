@@ -47,10 +47,13 @@ suspend_sampling_up_factor: 5
 ## LiveOPP
 Atually the best way to save power on higher frequencies is to avoid them when possible and dynamic gov does this quite efficiently (~3%), but sometimes you just have to... :) 
 
-### Varm && Vbbx
+### Varm & Vbbx, OC & UV
 Undervolting is a complicated subject and beyond scope of this document. My advice is to start with default voltages calculated by liveopp and go down from there. Because of how LiveOPP algorithm currently works there's no point to change Vbbx values for frequencies <= 1000 - you won't get more UV, and you'll only waste power. Fell free to experiment above 1000MHz however ;)
 
 I don't give my voltages here on purpose - they are different for every phone and if you don't know how to oc/uv then go and learn - there's lots of stuff on oc out there. Simple copy/paste will most probably result in an unstable phone... Start with Cocafe's thread, and then use google.
+
+If you experience random reboots during your OC/UV, there's something that might help you. After the phone reboots, dump contents of /proc/last_kmsg somewhere and look for last ```[LiveOPP] (X ->Y) kHz: xxxxxxx``` entry. This will tell you at what frequency cpu probably was when it crashed.
+But keep in mind that this might not be because of the cpu (see notes on mali uv below).
 
 ## OPP
 
@@ -75,32 +78,10 @@ OPP | freq [MHz]
 
 ## GPU
 
-### Mali module params
-
-We operate at half the normal frequency, change threshold to more aggressive
-
-```yaml
-mali_utilization_high_to_low: 32
-mali_utilization_low_to_high: 128
-```
-
-This can be done quite often as utilization measurement is very lightweight
-
-```yaml
-mali_utilization_sampling_rate: 300
-```
-
-Other settings are default
-
-```yaml
-mali_debug_level: 0
-mali_l2_max_reads: 28
-mali_mem: mali_oskmem_allocorder: 8
-mali_pm_sampling_rate: 1000
-pre_allocated_memory_size_max: 16777216
-```
-
 ###  Mali boost
+
+I take mali boost feature for what it its - a boost in power at the cost of battery time, so my settings assume that it should only turn on if it's really needed (220) - usually when I start a game or a benchmark. Then it should stay there until we're fairly sure it's not needed anymore (30).
+Random jumps to boost_high during normal UI usage shouldn't happen - if they do, increase boost_low idx.
 
 ```yaml
 mali_boost_delay: 2000
@@ -125,6 +106,31 @@ Remember that thresholds must satisfy (with some margin if possible) the followi
 which for my case is
 
     220 > 30*480/192 = 75
+
+### Mali module params
+
+Because with my settings mali operates at half it's original frequency, I changed thresholds to more aggressive
+
+```yaml
+mali_utilization_high_to_low: 32
+mali_utilization_low_to_high: 128
+```
+
+This can be done quite often as utilization measurement code is very lightweight. Some more elaborate algorithm for this shold maybe be implemented, but it works fine for me now.
+
+```yaml
+mali_utilization_sampling_rate: 300
+```
+
+Other settings are default
+
+```yaml
+mali_debug_level: 0
+mali_l2_max_reads: 28
+mali_mem: mali_oskmem_allocorder: 8
+mali_pm_sampling_rate: 1000
+pre_allocated_memory_size_max: 16777216
+```
 
 ### Mali voltage
 
