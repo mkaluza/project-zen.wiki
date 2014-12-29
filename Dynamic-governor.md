@@ -53,7 +53,8 @@ Use when enforcing frequency limits.
 <p>
 This value is different for each frequency and also depends on frequency one step lower. For 900/1000 MHz it'll be (90-10)*900/1000=72, but for 100/200 it'll be (90-10)*100/200=40! Calculating it this way avoids unnecessary down and up frequency switching (at lower frequencies - or staying too long at higher frequencies) that occures when down_threshold is a constant value.
 	</p></dd>
-	<dt><a name=max_non_oc_freq>max_non_oc_freq</a><dt>
+<a name=max_non_oc_freq></a>
+	<dt>max_non_oc_freq<dt>
 	<dd>Maximum frequency that you want to consider as normal, long time operating frequency. This is usually the maximum frequency from before overclock.
 <br>See also: <a href="#frequency-limits-calculation-based-on-settings">frequency limits</a>
 </dd>
