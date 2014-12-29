@@ -42,10 +42,10 @@ suspend_sampling_up_factor: 5
 ```
 
 ## LiveOPP
+Atually the best way to save power on higher frequencies is to avoid them when possible and dynamic gov does this quite efficiently (~3%), but sometimes you just have to... :) 
 
-### Varm
-
-### Vbbx
+### Varm && Vbbx
+Undervolting is a complicated subject and beyond scope of this document. My advice is to start with default voltages calculated by liveopp and go down from there. Because of how LiveOPP algorithm currently works there's no point to change Vbbx values for frequencies <= 1000 - you won't get more UV, and you'll only waste power. Fell free to experiment above 1000MHz however ;)
 
 ## OPP
 
