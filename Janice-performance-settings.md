@@ -4,15 +4,16 @@
 
 ### Frequency range
 
-As minimum frequency I use 200 because undervolting showed that freqs 100-300 all uv to equal voltage, so there's no point in using 100 and min setting of 200 improves responsivness and wakeup time.
+As minimum frequency I use 200 MHz because undervolting showed, that frequencies 100-300 MHz reach the same voltage, so there's no point in using 100 MHz. What's more, minimum frequency of 200MHz improves responsivness and wakeup time.
 
-Between 200 and 300 there is a change in ARM OPP, so probably it influences power draw a bit, so I left minimum at 200
+Between 200 MHz and 300 MHz there is a change in ARM OPP (EXTCLK -> 50_OPP), which probably influences power draw a little bit, so I decided to leave minimum frequency at 200MHz.
 
-Maximum freq for me is 1100, but I'm experimenting with 1200 now. It doesn't use too much power because of [turbo boost feature](Dynamic-governor#max_non_oc_freq) of dynamic gov - it only stays there for about oc_freq_boost_ms.
+Maximum frequency I use is 1100MHz, but I'm experimenting with 1200 MHz now. Not that 1100MHz is not enough - I do it for the sake of experiment ;)
+Thanks to [turbo boost feature](Dynamic-governor#max_non_oc_freq) of dynamic governor overclock frequencies don't use too much power - cpu runs at those high speeds for only about oc_freq_boost_ms, which is 1500-3000ms with my current settings. But since most 'interactive' operations finish within this limit, it gives the impression of being overclocked all the time ;)
 
 ### Dynamic governor:
 
-Read [Dynamic governor manual](Dynamic-governor) if you don't understand some parameters. I know it's not complete yet - I'm working on it... Dynamic gov is very flexible, so it's not aneeasy thing to describe it.
+Read [Dynamic governor manual](Dynamic-governor) if you don't understand some parameters. I know it's not complete yet - I'm working on it...
 
 ```yaml
 input_boost_freq: 400000
@@ -45,7 +46,7 @@ suspend_sampling_up_factor: 5
 ```
 
 ## LiveOPP
-Atually the best way to save power on higher frequencies is to avoid them when possible and dynamic gov does this quite efficiently (~3%), but sometimes you just have to... :) 
+The best way to save power on higher frequencies is to avoid them when possible :) Dynamic gov does this quite efficiently (~3%), but sometimes you just have to... :) 
 
 ### Varm & Vbbx, OC & UV
 Undervolting is a complicated subject and beyond scope of this document. My advice is to start with default voltages calculated by liveopp and go down from there. Because of how LiveOPP algorithm currently works there's no point to change Vbbx values for frequencies <= 1000 - you won't get more UV, and you'll only waste power. Fell free to experiment above 1000MHz however ;)
