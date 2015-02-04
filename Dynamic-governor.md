@@ -1,6 +1,6 @@
 # Profiles
 
-Here are example sets of parameters that corespond to power profiles. These are specific to [this Galaxy S Advance kernel](https://github.com/mkaluza/Samsung_STE_Kernel), but the important thing here is frequency range and spacing: 100-1000/100 normal and 1000-1250/50 overclocked, nevertheless they should give you a hint on how to set it for your phone.
+Here are example sets of parameters that correspond to power profiles. These are specific to [this Galaxy S Advance kernel](https://github.com/mkaluza/Samsung_STE_Kernel), but the important thing here is frequency range and spacing: 100-1000/100 normal and 1000-1250/50 overclocked, nevertheless they should give you a hint on how to set it for your phone.
 
 ### Profiles without overclocking
 Parameter name/profile name| Powersave | Balanced | Performance
@@ -37,21 +37,21 @@ suspend_max_freq | 600000 | 800000 | 800000
 	<dd>Minimal frequency that will be forced after detecting some user input and time in milliseconds that this frequency will be forced</dd>
 
 	<dt>power_optimal_freq</dt>
-	<dd>Frequency above which power usage increase is signifficantly bigger than speed increase. A good hint might be the frequency OEM call powersaving mode (if they have such a thing).
+	<dd>Frequency above which power usage increase is significantly bigger than speed increase. A good hint might be the frequency OEM call powersaving mode (if they have such a thing).
 Use when enforcing frequency limits.  
 <br>See also: <a href="#frequency-limits-calculation-based-on-settings">frequency limits</a>
 </dd>
 
 	<dt>high_freq_sampling_up_factor<dt>
-	<dd>Sampling up factor value that is used when going abouve power_optimal_freq</dd>
+	<dd>Sampling up factor value that is used when going above power_optimal_freq</dd>
 
 	<dt>up_threshold</dt>
-	<dd>A percentage of cpu usage above which the governor starts to consider going to a higher frequency</dd>
+	<dd>A percentage of CPU usage above which the governor starts to consider going to a higher frequency</dd>
 	<dt>down_differential</dt>
-	<dd>Value used when calculating **down_threshold** for reducing frequency. It says how much below up_threshold cpu load should be after a frequency decrease.
+	<dd>Value used when calculating **down_threshold** for reducing frequency. It says how much below up_threshold CPU load should be after a frequency decrease.
 <pre>down_threshold = (up_threshold-down_differential)*freq_lo/freq_cur.</pre>
 <p>
-This value is different for each frequency and also depends on frequency one step lower. For 900/1000 MHz it'll be (90-10)*900/1000=72, but for 100/200 it'll be (90-10)*100/200=40! Calculating it this way avoids unnecessary down and up frequency switching (at lower frequencies - or staying too long at higher frequencies) that occures when down_threshold is a constant value.
+This value is different for each frequency and also depends on frequency one step lower. For 900/1000 MHz it'll be (90-10)*900/1000=72, but for 100/200 it'll be (90-10)*100/200=40! Calculating it this way avoids unnecessary down and up frequency switching (at lower frequencies - or staying too long at higher frequencies) that occurs when down_threshold is a constant value.
 	</p></dd>
 <a name=max_non_oc_freq></a>
 	<dt>max_non_oc_freq<dt>
@@ -60,30 +60,30 @@ This value is different for each frequency and also depends on frequency one ste
 </dd>
 
 	<dt>oc_freq_boost_ms</dt>
-	<dd>A limit for how long cpu will be allowed to stay above <b>max_non_oc_freq</b>. 
+	<dd>A limit for how long CPU will be allowed to stay above <b>max_non_oc_freq</b>. 
 Actually this is a workload limit, not time limit. 
-Based on this parameter value workload limit is calulated as <pre>workload_limit = (max_freq - max_non_oc_freq) * number_of_cores * oc_freq_boost_ms</pre>
+Based on this parameter value workload limit is calculated as <pre>workload_limit = (max_freq - max_non_oc_freq) * number_of_cores * oc_freq_boost_ms</pre>
 <p>
-This means that if cpu is not 100% for all cores or at maximum freq, it can stay there longer than <b>oc_freq_boost_ms</b>. 
+This means that if CPU is not 100% for all cores or at maximum freq, it can stay there longer than <b>oc_freq_boost_ms</b>. 
 The <code>workload_limit</code> remaining is reset at every user input.
 </p><p>
 The other thing is that this value actually sets two limits. Once the workload_limit value is 'used', <b>max_non_oc_freq</b> becomes <a href="#soft-vs-hard-limit">soft limit</a>.
-After another workload_limit amount of workload is used, <b>max_non_oc_freq</b> becomes a <a href="#soft-vs-hard-limit">hard limit</a> and cpu frequency is reduced regardless of cpu load.
+After another workload_limit amount of workload is used, <b>max_non_oc_freq</b> becomes a <a href="#soft-vs-hard-limit">hard limit</a> and CPU frequency is reduced regardless of CPU load.
 </p><p>
-The purpose of those two parameters is to enable the use of OC'ed frequencies while preventing excesive power usage. Settiing <b>oc_freq_boost_ms</b> to something around 1000ms will make the phone behave as if it was overclocked for most operations (it'll make it 'snappier'), but will prevent some long running cpu intensive tasks from using too much battery. Of course it can be disabled by setting it to 0 and there will be no time limit on using oc freqs as long as the governor is in active mode.
+The purpose of those two parameters is to enable the use of OC'ed frequencies while preventing excessive power usage. Setting <b>oc_freq_boost_ms</b> to something around 1000ms will make the phone behave as if it was overclocked for most operations (it'll make it 'snappier'), but will prevent some long running CPU intensive tasks from using too much battery. Of course it can be disabled by setting it to 0 and there will be no time limit on using oc freqs as long as the governor is in active mode.
 </p>
 </dd>
 	<dt>standby_delay_factor</dt>
 	<dd>number of timer ticks that governor will wait after reaching low enough frequency before entering standby mode.
 	<dt>standby_threshold_freq</dt>
 	<dd>frequency above current policy->min down from which a standby counter starts countdown. If 0, standby counter will cunt only when current frequency is at it's minimal value.
-	Setting it to a non zero value (i.e. 100000 will mean that standby mode may be actived already at policy->min+100000 and below) may improve battery life (gov will switch to standby mode earlier) at little to no performance penalty.
+	Setting it to a non zero value (i.e. 100000 will mean that standby mode may be activated already at policy->min+100000 and below) may improve battery life (gov will switch to standby mode earlier) at little to no performance penalty.
 	</dd>
 </dl>
 
 ## Frequency limits calculation based on settings
 
-Denepnding on if and how **power_optimal_freq**, **max_non_oc_freq**, **oc_freq_boost_ms** and **suspend_max_freq** parameters are set, certain limits are enforced on maximum frequency depending on mode of operation.
+Depending on if and how **power_optimal_freq**, **max_non_oc_freq**, **oc_freq_boost_ms** and **suspend_max_freq** parameters are set, certain limits are enforced on maximum frequency depending on mode of operation.
 
 ### Soft vs hard limit
 
@@ -94,7 +94,7 @@ Hard limit means that when it's set and the frequency is higher than the limit, 
 ### Limits calculation
 
 While the algorithm may seem a bit complicated, the principle behind it is simple - let 'normal' frequency from 'higher' mode be a soft limit of 'lower' mode, and a soft limit from 'higher' mode be a hard limit in 'lower' mode.
-Hopefuly parameter names and their descriptions are meaningful enough (they say what you get by setting it, not how it works).
+Hopefully parameter names and their descriptions are meaningful enough (they say what you get by setting it, not how it works).
 
 ### Limits table
 
@@ -120,31 +120,31 @@ Dynamic governor has been written specifically for Android system and is loosly 
 
 * **timer tick**, or just **tick** - internal governor's timer, not system timer.
 * **workload** - amount of work cpu has to do (think - number of cpu clock cycles needed to do the work). workload = freq*load*time
-* **down_threshold** - internal, calculated variable used when making decision to lower the frequency that is calculated as follows: "below what load do we need to be, so that when we decrease freq one step lower, the load would be down_differential below up_threshold. down_threshold = (up_threshold-down_differential)*freq_lo/freq_cur. This value is different for each frequency and also depends on frequency one step lower. For 900/1000 MHz it'll be (90-10)*900/1000=72, but for 100/200 it'll be (90-10)*100/200=40! Calculating it this way avoids unnecessary down and up frequency switching (at lower frequencies - or staying too long at higher frequencies) that occures when down_threshold is a constant value.
+* **down_threshold** - internal, calculated variable used when making decision to lower the frequency that is calculated as follows: "below what load do we need to be, so that when we decrease freq one step lower, the load would be down_differential below up_threshold. down_threshold = (up_threshold-down_differential)*freq_lo/freq_cur. This value is different for each frequency and also depends on frequency one step lower. For 900/1000 MHz it'll be (90-10)*900/1000=72, but for 100/200 it'll be (90-10)*100/200=40! Calculating it this way avoids unnecessary down and up frequency switching (at lower frequencies - or staying too long at higher frequencies) that occurs when down_threshold is a constant value.
 
 ## Modes of operation and variable timer rate
 
-At every timer tick cpu load is checked and if it qualifies for either frequency increase or decrease, either appropriate counter (up or down) is incremented or action is taken immediately (depending on mode's preference). If the counter is used, the action is actually taken only when it reaches the value of appropriate *factor parameter. However, if at any timer tick the load won't qualify for the same criterion any more, the counter is reset and everything starts over.
+At every timer tick CPU load is checked and if it qualifies for either frequency increase or decrease, either appropriate counter (up or down) is incremented or action is taken immediately (depending on mode's preference). If the counter is used, the action is actually taken only when it reaches the value of appropriate *factor parameter. However, if at any timer tick the load won't qualify for the same criterion any more, the counter is reset and everything starts over.
 
 **Example**
 
-Assume we are in active mode, sampling_down_factor is 3, and calculated down threshold is 70. This means cpu load must be lower than 70% 3 times in a row to lower the frequency. If at tick the load rises above 70% then counter is set to 0 and again load has to stay below 70% for 3 ticks to lower the freq. However if at any tick cpu load goes above up_threshold, frequency will be increased immediately. Standby and suspend modes work in an opposite way (use counter to increase, but decrease immediately).
+Assume we are in active mode, sampling_down_factor is 3, and calculated down threshold is 70. This means cpu load must be lower than 70% 3 times in a row to lower the frequency. If at tick the load rises above 70% then counter is set to 0 and again load has to stay below 70% for 3 ticks to lower the freq. However if at any tick CPU load goes above up_threshold, frequency will be increased immediately. Standby and suspend modes work in an opposite way (use counter to increase, but decrease immediately).
 
 Dynamic governor runs in one of three states depending on what user is currently doing:
 
 ### active (interactive) state
 
-Active state is triggered by user input (recieved from input kernel subsystem) via touchscreen or any button. In this mode it uses **sampling_rate** for timer delay and **sampling_down_factor**.
+Active state is triggered by user input (received from input kernel subsystem) via touchscreen or any button. In this mode it uses **sampling_rate** for timer delay and **sampling_down_factor**.
 
 The mode has a preference for higher frequencies due to **sampling_down_factor** parameter being used when selecting lower frequency. Frequency increase can happen every timer tick, frequency decrease however
-will only happend if load stays below down_threshold for **sampling_down_factor** ticks in a row.
+will only happen if load stays below down_threshold for **sampling_down_factor** ticks in a row.
 
 Also **io_is_busy** is valid only for active mode. It functions as follows:
 
 * setting it to 0 or 1 makes it behave as a flag - either io wait time is considered busy or not
 * setting it to value between 2 and 99 makes it behave as an upper limit to how much of io load is to be considered busy.
-When used in this mode, it provides a kind of bonus cpu boost due to i/o.  
-    For example, if cpu load is 75% user and 20% i/o and io_is_busy=15, then resulting load seen by the governor will be 75+min(20,15)=90.  
+When used in this mode, it provides a kind of bonus CPU boost due to i/o.  
+    For example, if CPU load is 75% user and 20% i/o and io_is_busy=15, then resulting load seen by the governor will be 75+min(20,15)=90.  
     This option should be treated as a performance mode option, not powersave option.
 
 ### standby (non-interactive) state
@@ -161,23 +161,23 @@ Once standby mode is activated, governor won't go to active state unless user in
 ### suspend (screen off) state
 
 This state is entered when the screen turns off and is similar to standby state, but uses __suspend_*__  set of parameters.
-It allows to limit maximum frequency using **suspend_max_freq** to avoid entering inefficient power levels. The limit shouldn't be set too low - value of 50%-80% of maximum (non-overclocked) freqency is recommended. 
+It allows to limit maximum frequency using **suspend_max_freq** to avoid entering inefficient power levels. The limit shouldn't be set too low - value of 50%-80% of maximum (non-overclocked) frequency is recommended. 
 When leaving suspend state, frequency is set to maximum and active state is entered.
 
 ## Input boost
 
 Governor is input-aware and so once input is detected it can set frequency to **input_boost_freq**, if it is currently lower, and keep it at least this high for **input_boost_ms** milliseconds. After that normal operation (in active state) is resumed - any frequency changes will happen starting from at least **input_boost_freq**, not previous, unboosted freq. Frequency can be increased any time and lowered below **input_boost_freq** only when **input_boost_ms** has passed from last input event. Recommended value for **input_boost_freq** is between 1/3 and 2/3 of maximum (non-overclocked) frequency.
 
-## Aggresive and non-aggressive settings
+## Aggressive and non-aggressive settings
 
 Each states' frequency preference (high freq for active and low freq for standby/suspend) is enforced more or less aggressively depending on settings as follows:
 
-* higher sampling_*_factor is more aggresive, as the load has to stay withing the limit for more timer ticks to trigger frequency increase/decrease, otherwise the delay counter is reset
-* lower timer rate is more aggresive, as there is less averaging and a shorter period of time below or above respective threshold (up or down) can reset the delay counter. Moreover, the frequency in direction not protected by sampling*factor will be changed faster.
+* higher sampling_*_factor is more aggressive, as the load has to stay within the limit for more timer ticks to trigger frequency increase/decrease, otherwise the delay counter is reset
+* lower timer rate is more aggressive, as there is less averaging and a shorter period of time below or above respective threshold (up or down) can reset the delay counter. Moreover, the frequency in direction not protected by sampling*factor will be changed faster.
 
 Therefore more aggressive settings for active mode will result in more performance/less power saving, and more aggressive settings for standby/suspend mode will result in less performance/more power saving.
 
-Other settings that influence power/performance balance regardles of current mode:
+Other settings that influence power/performance balance regardless of current mode:
 
 * higher **up_threshold** is more power saving - recommended values are 85-97,
 * higher **down_differential** is less power saving as it results in lower down_threshold values - recommended 5-15,
