@@ -76,7 +76,7 @@ The purpose of those two parameters is to enable the use of OC'ed frequencies wh
 	<dt>standby_delay_factor</dt>
 	<dd>number of timer ticks that governor will wait after reaching low enough frequency before entering standby mode.
 	<dt>standby_threshold_freq</dt>
-	<dd>frequency above current policy->min down from which a standby counter starts countdown. If 0, standby counter will cunt only when current frequency is at it's minimal value.
+	<dd>frequency above current policy->min down from which a standby counter starts countdown. If 0, standby counter will count only when current frequency is at it's minimal value.
 	Setting it to a non zero value (i.e. 100000 will mean that standby mode may be activated already at policy->min+100000 and below) may improve battery life (gov will switch to standby mode earlier) at little to no performance penalty.
 	</dd>
 </dl>
