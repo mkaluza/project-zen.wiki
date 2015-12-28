@@ -5,29 +5,29 @@ Here are example sets of parameters that correspond to power profiles. These are
 ### Profiles without overclocking
 Parameter name/profile name| Powersave | Balanced | Performance
 ---|---|---|---
-input_boost_freq | 300000 | 400000 | 400000
-input_boost_ms | 100 | 100 | 150
+input_boost_freq | 400000 | 600000 | 800000
+input_boost_ms | 100 | 200 | 300
 power_optimal_freq | 700000 | 800000 | 0
-high_freq_sampling_up_factor | 2 | 2 | X
+high_freq_sampling_up_factor | 2 | 2 | 2
 **All modes** | | |
-up_threshold | 95 | 95 | 90
+up_threshold | 95 | 80 | 40
 down_differential | 5 | 5 | 10
 ignore_nice_load | 1 | 1 | 0
-io_is_busy | 10 | 15 | 1
+io_is_busy | 10 | 20 | 1
 **Active mode** | | | 
-sampling_rate | 30000 | 20000 | 20000
+sampling_rate | 40000 | 30000 | 20000
 sampling_down_factor | 1 | 2 | 3
-sampling_down_factor_relax_khz | X | 500000 | 0
+sampling_down_factor_relax_khz | 400000 | 400000 | 400000
 standby_delay_factor | 1 | 1 | 3
-standby_threshold_freq | 200000 | 100000 | 100000
+standby_threshold_freq | 200000 | 200000 | 200000
 max_non_oc_freq | 900 | 1000 | 0
-oc_freq_boost_ms | 2000 | 0 | X
+oc_freq_boost_ms | 2000 | 0 | 0
 **Standby mode** | | |
-standby_sampling_rate | 30000 | 30000 | 20000
+standby_sampling_rate | 50000 | 40000 | 30000
 standby_sampling_up_factor | 5 | 4 | 3
 **Suspend mode** | | | 
-suspend_sampling_rate | 30000 | 30000 | 30000
-suspend_sampling_up_factor | 7 | 6 | 5
+suspend_sampling_rate | 60000 | 50000 | 40000
+suspend_sampling_up_factor | 6 | 5 | 4
 suspend_max_freq | 600000 | 800000 | 800000
 
 # Parameters explained
